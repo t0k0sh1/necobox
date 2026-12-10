@@ -162,7 +162,7 @@ export function ServiceStatusCard({
         .replace("/status/", "/shougai/");
     }
     return service.downdetectorUrl;
-  }, [service.downdetectorUrl, locale]);
+  }, [service.downdetectorUrl, service.id, locale]);
 
   // コンポーネントの正常数
   const componentsOk = service.components

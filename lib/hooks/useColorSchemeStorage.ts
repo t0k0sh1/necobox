@@ -159,7 +159,6 @@ export function useColorSchemeStorage(): UseColorSchemeStorageReturn {
     initializedRef.current = true;
 
     const data = loadFromStorage();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- SSR-safe 初期化パターンのため effect 内で setState が必要
     setSchemes(data.schemes);
     setActiveSchemeId(data.lastActiveSchemeId);
     setIsInitialized(true);

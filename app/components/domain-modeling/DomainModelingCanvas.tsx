@@ -7,7 +7,6 @@ import {
   type CanvasViewport,
   type SlotType,
   type ContextMappingPattern,
-  type ContextMappingCategory,
   CONTEXT_MAPPING_PATTERN_TO_CATEGORY,
   CONTEXT_MAPPING_PATTERN_ABBR,
   CONTEXT_MAPPING_CATEGORY_COLORS,
