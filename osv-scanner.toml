@@ -1,0 +1,18 @@
+# glob is a dev-only transitive dependency of jest (@jest/reporters -> glob@13,
+# babel-plugin-istanbul -> test-exclude -> glob@10). Fixes are only in glob 14.0.6+,
+# which jest does not accept yet. Re-evaluate when the ignores expire.
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-10
+reason = "glob 10.x/13.x via jest (dev-only); fix requires glob 14.0.6+, not yet supported by jest"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+ignoreUntil = 2027-03-10
+reason = "glob 13.x via jest (dev-only); fix requires glob 14.0.6+, not yet supported by jest"
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+ignoreUntil = 2027-03-10
+reason = "glob 10.x via jest/babel-plugin-istanbul (dev-only); fix requires glob 14.0.6+, not yet supported by jest"
