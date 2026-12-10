@@ -216,8 +216,6 @@ function SelectableWrapper({
 function SidebarWidget({
   title,
   titleId,
-  isLinking,
-  colorMappings,
   s,
   click,
   lc,
@@ -227,8 +225,6 @@ function SidebarWidget({
 }: {
   title: string;
   titleId: string;
-  isLinking: boolean;
-  colorMappings: Record<string, string>;
   s: (id: string, type?: ElementColorType) => React.CSSProperties;
   click: (id: string) => (e: React.MouseEvent) => void;
   lc: string;
@@ -709,7 +705,7 @@ export function BlogPreview({
               className="bg-white dark:bg-gray-900 rounded border-2 border-gray-200 dark:border-gray-700 p-4"
             >
               {/* About ウィジェット */}
-              <SidebarWidget title="About" titleId="sidebar-heading" isLinking={isLinking} colorMappings={colorMappings} s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
+              <SidebarWidget title="About" titleId="sidebar-heading" s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
                 <div className="text-center">
                   <div
                     className={`w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 mx-auto mb-2 ${lc} ${mr("sidebar-profile-avatar")}`}
@@ -734,7 +730,7 @@ export function BlogPreview({
               </SidebarWidget>
 
               {/* Categories ウィジェット */}
-              <SidebarWidget title="Categories" titleId="sidebar-heading" isLinking={isLinking} colorMappings={colorMappings} s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
+              <SidebarWidget title="Categories" titleId="sidebar-heading" s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
                 {[
                   { name: "Design", count: 12 },
                   { name: "Development", count: 24 },
@@ -767,7 +763,7 @@ export function BlogPreview({
               </SidebarWidget>
 
               {/* Recent Posts ウィジェット */}
-              <SidebarWidget title="Recent Posts" titleId="sidebar-heading" isLinking={isLinking} colorMappings={colorMappings} s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
+              <SidebarWidget title="Recent Posts" titleId="sidebar-heading" s={s} click={click} lc={lc} mr={mr} warnBadge={warn("sidebar-heading")}>
                 {[
                   { title: "Understanding CSS Grid", date: "Jan 10" },
                   { title: "React Server Components", date: "Jan 5" },
