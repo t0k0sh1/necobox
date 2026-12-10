@@ -4,11 +4,6 @@ allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
 minimumReleaseAge: 1440
-minimumReleaseAgeExclude:
-  - next-intl
-  - use-intl
-  - icu-minify
-  - next-intl-swc-plugin-extractor
 overrides:
   diff: ^9.0.0
   ajv: ~6.14.0
