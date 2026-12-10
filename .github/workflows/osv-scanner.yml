@@ -44,6 +44,10 @@ jobs:
   scan-pr:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
     permissions:
+      # Must match the permissions requested by the reusable workflow, or the run fails at startup
+      actions: read
+      # Required to upload SARIF file to the security tab
+      security-events: write
       contents: read
     uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@f8af5221bae5d45891ae7a23c2f3d0c938334355" # v1.8.2
     with:
