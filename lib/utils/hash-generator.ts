@@ -2,8 +2,7 @@
  * ハッシュ計算 ユーティリティ
  */
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const md5 = require("js-md5") as (message: string | ArrayBuffer | Uint8Array) => string;
+import { md5 } from "js-md5";
 
 export type HashAlgorithm = "MD5" | "SHA-1" | "SHA-256" | "SHA-512";
 
