@@ -52,3 +52,25 @@ export function useRecentTools() {
 
   return { recentToolIds, recordUsage, isInitialized };
 }
+
+/**
+ * フックの状態を介さずに使用履歴を記録する。
+ * ページをまたいで残るコンポーネント（コマンドパレットなど）から呼ぶと、
+ * フックが持つ古い状態で他ページの記録を上書きしてしまうため、毎回 localStorage を読み直す。
+ */
+export function recordRecentToolUsage(toolId: string): void {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const parsed: unknown = stored ? JSON.parse(stored) : [];
+    const prev = Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+    const next = [toolId, ...prev.filter((id) => id !== toolId)].slice(
+      0,
+      MAX_RECENT
+    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ストレージエラーは無視
+  }
+}
