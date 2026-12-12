@@ -146,10 +146,10 @@ export function CsvFilterDropdown({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className={`p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors ${
+          className={`p-0.5 rounded hover:bg-accent transition-colors ${
             hasFilter
-              ? "text-blue-600 dark:text-blue-400"
-              : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              ? "text-primary"
+              : "text-muted-foreground hover:text-foreground"
           }`}
           aria-label="Filter"
           onClick={(e) => {

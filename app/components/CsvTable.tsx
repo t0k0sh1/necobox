@@ -472,7 +472,7 @@ export function CsvTable({
   // データがない場合
   if (data.headers.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+      <div className="text-center py-8 text-muted-foreground">
         {translations.noData}
       </div>
     );
@@ -500,9 +500,9 @@ export function CsvTable({
         {/* ヘッダー行 */}
         <thead className="sticky top-0 z-20">
           {/* カラム名 */}
-          <tr className="bg-gray-100 dark:bg-gray-800">
+          <tr className="bg-muted">
             {/* 行番号のヘッダー */}
-            <th className="sticky left-0 z-30 bg-gray-200 dark:bg-gray-700 border-b border-r px-2 py-1 text-xs text-gray-500 dark:text-gray-400">
+            <th className="sticky left-0 z-30 bg-muted-foreground/20 border-b border-r px-2 py-1 text-xs text-muted-foreground">
               #
             </th>
             {data.headers.map((header, col) => {
@@ -520,10 +520,10 @@ export function CsvTable({
                   style={{ width: CELL_MIN_WIDTH, minWidth: CELL_MIN_WIDTH }}
                   className={`border-b border-r px-2 py-1 text-left font-semibold text-sm cursor-pointer transition-colors select-none ${
                     isActive
-                      ? "bg-blue-100 dark:bg-blue-900/30 ring-2 ring-inset ring-blue-500"
+                      ? "bg-primary/15 ring-2 ring-inset ring-primary"
                       : isSelectedNotActive
-                        ? "bg-blue-50 dark:bg-blue-900/20"
-                        : "hover:bg-gray-200 dark:hover:bg-gray-700"
+                        ? "bg-primary/10"
+                        : "hover:bg-accent"
                   }`}
                   onClick={(e) => handleCellClick(e, -1, col)}
                   onDoubleClick={() => handleCellDoubleClick(-1, col)}
@@ -545,7 +545,7 @@ export function CsvTable({
                         onKeyDown={(e) => handleCellKeyDown(e, -1, col)}
                         onBlur={onEndEdit}
                         rows={getTextareaRows(getCellValue(-1, col))}
-                        className="w-full px-1 py-0 text-sm font-semibold bg-white dark:bg-gray-900 border border-blue-500 rounded outline-none resize-none leading-6"
+                        className="w-full px-1 py-0 text-sm font-semibold bg-card border border-ring rounded outline-none resize-none leading-6"
                         aria-label={translations.editCell}
                       />
                     ) : (
@@ -570,10 +570,10 @@ export function CsvTable({
                           {onSort && (
                             <button
                               type="button"
-                              className={`p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors ${
+                              className={`p-0.5 rounded hover:bg-accent transition-colors ${
                                 sortDirection
-                                  ? "text-blue-600 dark:text-blue-400"
-                                  : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                                  ? "text-primary"
+                                  : "text-muted-foreground hover:text-foreground"
                               }`}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -627,8 +627,8 @@ export function CsvTable({
 
           {/* 列のデータ型 */}
           {onColumnTypeChange && (
-            <tr className="bg-gray-50 dark:bg-gray-900">
-              <th className="sticky left-0 z-30 bg-gray-100 dark:bg-gray-800 border-b border-r px-2 py-1 text-xs text-gray-400">
+            <tr className="bg-card">
+              <th className="sticky left-0 z-30 bg-muted border-b border-r px-2 py-1 text-xs text-muted-foreground">
                 {translations.columnTypeHeader || "Type"}
               </th>
               {data.headers.map((_, col) => (
@@ -674,8 +674,8 @@ export function CsvTable({
               key={dataRowIndex}
               className={`${
                 displayIndex % 2 === 0
-                  ? "bg-white dark:bg-gray-950"
-                  : "bg-gray-50 dark:bg-gray-900"
+                  ? "bg-card"
+                  : "bg-card"
               }`}
             >
               {/* 行番号（元のデータの行番号を表示） */}
@@ -683,8 +683,8 @@ export function CsvTable({
                 data-row-number={dataRowIndex}
                 className={`sticky left-0 z-10 border-b border-r px-2 py-1 text-xs text-center font-mono cursor-pointer select-none transition-colors ${
                   isRowSelected(dataRowIndex)
-                    ? "bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-100"
-                    : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
+                    ? "bg-primary/25 text-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-accent"
                 }`}
                 role="button"
                 tabIndex={0}
@@ -716,12 +716,12 @@ export function CsvTable({
                     style={{ width: CELL_MIN_WIDTH, minWidth: CELL_MIN_WIDTH }}
                     className={`border-b border-r px-2 py-1 text-sm cursor-pointer transition-colors select-none ${
                       isActive
-                        ? "bg-blue-100 dark:bg-blue-900/30 ring-2 ring-inset ring-blue-500"
+                        ? "bg-primary/15 ring-2 ring-inset ring-primary"
                         : isSelectedNotActive
-                          ? "bg-blue-50 dark:bg-blue-900/20"
+                          ? "bg-primary/10"
                           : rowIsSelected
-                            ? "bg-blue-50 dark:bg-blue-900/20"
-                            : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                            ? "bg-primary/10"
+                            : "hover:bg-accent"
                     }`}
                     onClick={(e) => handleCellClick(e, dataRowIndex, col)}
                     onDoubleClick={() => handleCellDoubleClick(dataRowIndex, col)}
@@ -742,7 +742,7 @@ export function CsvTable({
                           onKeyDown={(e) => handleCellKeyDown(e, dataRowIndex, col)}
                           onBlur={onEndEdit}
                           rows={getTextareaRows(getCellValue(dataRowIndex, col))}
-                          className={`w-full px-1 py-0 text-sm bg-white dark:bg-gray-900 border border-blue-500 rounded outline-none resize-none leading-6 ${
+                          className={`w-full px-1 py-0 text-sm bg-card border border-ring rounded outline-none resize-none leading-6 ${
                             isNumberColumn ? "text-right" : ""
                           }`}
                           aria-label={translations.editCell}

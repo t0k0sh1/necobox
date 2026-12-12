@@ -195,40 +195,40 @@ export default function TextProcessorPage() {
           </div>
 
           {/* 統計情報 + アクションボタン */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 rounded-lg px-4 py-2.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground bg-card rounded-lg px-4 py-2.5">
             <span>
               {t("stats.characters")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.characters}
               </strong>
             </span>
             <span>
               {t("stats.charactersNoSpaces")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.charactersNoSpaces}
               </strong>
             </span>
             <span>
               {t("stats.words")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.words}
               </strong>
             </span>
             <span>
               {t("stats.lines")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.lines}
               </strong>
             </span>
             <span>
               {t("stats.nonEmptyLines")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.nonEmptyLines}
               </strong>
             </span>
             <span>
               {t("stats.bytes")}:{" "}
-              <strong className="text-gray-900 dark:text-gray-100">
+              <strong className="text-foreground">
                 {stats.bytes}
               </strong>
             </span>
@@ -288,7 +288,7 @@ export default function TextProcessorPage() {
                 value={output}
                 readOnly
                 placeholder={t("outputPlaceholder")}
-                className="w-full min-h-[300px] rounded-md border bg-gray-50 dark:bg-gray-900 px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full min-h-[300px] rounded-md border bg-card px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t("output")}
               />
             </div>
@@ -298,14 +298,14 @@ export default function TextProcessorPage() {
           {steps.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-xs text-gray-500">
+                <Label className="text-xs text-muted-foreground">
                   {t("pipeline.label")}
                 </Label>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={clearSteps}
-                  className="h-6 text-xs text-gray-500 hover:text-red-500"
+                  className="h-6 text-xs text-muted-foreground hover:text-red-500"
                 >
                   {t("pipeline.clearAll")}
                 </Button>
@@ -314,13 +314,13 @@ export default function TextProcessorPage() {
                 {steps.map((step, index) => (
                   <div key={step.id} className="flex items-center gap-1.5">
                     {index > 0 && (
-                      <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                     )}
                     <div
                       className={`inline-flex items-center gap-1.5 rounded-full pl-3 pr-1 py-1 text-xs font-medium transition-colors ${
                         selectedStepId === step.id
-                          ? "bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                          ? "bg-foreground text-background"
+                          : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                       }`}
                     >
                       <button
@@ -345,7 +345,7 @@ export default function TextProcessorPage() {
                         type="button"
                         onClick={() => removeStep(step.id)}
                         aria-label={t("pipeline.removeStep")}
-                        className="ml-0.5 rounded-full p-0.5 hover:bg-white/20 dark:hover:bg-black/20"
+                        className="ml-0.5 rounded-full p-0.5 hover:bg-background/20"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -494,7 +494,7 @@ export default function TextProcessorPage() {
 
           {/* 操作追加ボタン群 */}
           <div className="space-y-3">
-            <Label className="text-xs text-gray-500">
+            <Label className="text-xs text-muted-foreground">
               {steps.length === 0
                 ? t("operation.label")
                 : t("pipeline.addOperation")}
