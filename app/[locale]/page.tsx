@@ -373,7 +373,9 @@ function SearchHero({
       <div
         role="group"
         aria-label={t("filterLabel" as Parameters<typeof t>[0])}
-        className="flex flex-wrap justify-center gap-2"
+        // スマホ幅では折り返さず 1 行で横スクロールし、画面端まで使う（ページの px-4 を打ち消す）。
+        // py-1 はフォーカスリングがスクロール枠で切れないための余白
+        className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
       >
         {filters.map((f) => {
           const active = f.id === category;
@@ -383,7 +385,7 @@ function SearchHero({
               type="button"
               aria-pressed={active}
               onClick={() => onCategoryChange(f.id)}
-              className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
+              className={`h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
                 active
                   ? "bg-foreground text-background"
                   : "bg-secondary text-secondary-foreground hover:bg-card hover:shadow-card"
