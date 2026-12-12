@@ -1,11 +1,16 @@
 "use client";
 
-import type { CalendarDate, Time } from "@internationalized/date";
-import { useLocale } from "next-intl";
+import {
+  getLocalTimeZone,
+  type CalendarDate,
+  type Time,
+} from "@internationalized/date";
+import { useLocale, useTranslations } from "next-intl";
 import {
   DateField as AriaDateField,
   DateInput as AriaDateInput,
   DateSegment as AriaDateSegment,
+  FieldError as AriaFieldError,
   I18nProvider,
   Label as AriaLabel,
   TimeField as AriaTimeField,
@@ -22,6 +27,9 @@ const segmentClass =
   "rounded px-0.5 tabular-nums caret-transparent outline-none data-[placeholder]:text-muted-foreground data-[type=literal]:px-0 data-[type=literal]:text-muted-foreground data-[focused]:bg-primary data-[focused]:text-primary-foreground";
 
 const labelClass = "text-sm font-medium leading-none";
+
+// 範囲外などの検証エラー
+const errorClass = "text-sm text-destructive";
 
 interface DateFieldProps {
   label: string;
@@ -43,6 +51,11 @@ export function DateField({
   className,
 }: DateFieldProps) {
   const locale = useLocale();
+  const t = useTranslations("common");
+  // React Aria 既定の範囲エラー文言はブラウザの言語で作られ、サイトのロケールと
+  // 食い違うことがあるため、next-intl の翻訳で組み立てる
+  const formatDate = (date: CalendarDate) =>
+    new Intl.DateTimeFormat(locale).format(date.toDate(getLocalTimeZone()));
   return (
     <I18nProvider locale={locale}>
       <AriaDateField
@@ -60,6 +73,15 @@ export function DateField({
             <AriaDateSegment segment={segment} className={segmentClass} />
           )}
         </AriaDateInput>
+        <AriaFieldError className={errorClass}>
+          {({ validationDetails, validationErrors }) =>
+            validationDetails.rangeUnderflow && minValue
+              ? t("dateTooEarly", { min: formatDate(minValue) })
+              : validationDetails.rangeOverflow && maxValue
+                ? t("dateTooLate", { max: formatDate(maxValue) })
+                : validationErrors.join(" ")
+          }
+        </AriaFieldError>
       </AriaDateField>
     </I18nProvider>
   );
@@ -97,6 +119,7 @@ export function TimeField({
             <AriaDateSegment segment={segment} className={segmentClass} />
           )}
         </AriaDateInput>
+        <AriaFieldError className={errorClass} />
       </AriaTimeField>
     </I18nProvider>
   );

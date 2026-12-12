@@ -113,6 +113,10 @@ export default function WarekiConverterPage() {
     return getWeekdayNameEn(weekday);
   };
 
+  // 西暦入力の DateField が範囲外を表示しているときは、結果欄で同じエラーを重ねない
+  const errorShownByField =
+    activeTab === "gregorianToWareki" && result?.errorKey === "dateOutOfRange";
+
   // エラーメッセージを取得
   const getErrorMessage = (errorKey?: string, errorParams?: Record<string, string | number>): string => {
     if (!errorKey) return "";
@@ -195,8 +199,8 @@ export default function WarekiConverterPage() {
             </TabsContent>
           </Tabs>
 
-          {/* エラー表示 */}
-          {result && !result.success && (
+          {/* エラー表示（西暦入力の明治より前はフィールドの下に出るので、ここでは重ねない） */}
+          {result && !result.success && !errorShownByField && (
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-4">
               <p className="text-red-600 dark:text-red-400 text-sm">
                 {getErrorMessage(result.errorKey, result.errorParams)}

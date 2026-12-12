@@ -88,6 +88,10 @@ export default function AgeCalculatorPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // 西暦入力の DateField が範囲外を表示しているときは、結果欄で同じエラーを重ねない
+  const errorShownByField =
+    activeTab === "gregorian" && result?.errorKey === "dateOutOfRange";
+
   // エラーメッセージを取得
   const getErrorMessage = (
     errorKey?: string,
@@ -168,8 +172,8 @@ export default function AgeCalculatorPage() {
             </TabsContent>
           </Tabs>
 
-          {/* エラー表示 */}
-          {result && !result.success && (
+          {/* エラー表示（西暦入力の明治より前はフィールドの下に出るので、ここでは重ねない） */}
+          {result && !result.success && !errorShownByField && (
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-4">
               <p className="text-red-600 dark:text-red-400 text-sm">
                 {getErrorMessage(result.errorKey, result.errorParams)}
