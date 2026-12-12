@@ -79,7 +79,7 @@ export default function DiffViewerPage() {
           {/* ツールバー */}
           <div className="flex flex-wrap items-center gap-4">
             {/* 表示モード切替 */}
-            <div className="flex gap-1 bg-gray-100 dark:bg-gray-900 rounded-lg p-1">
+            <div className="flex gap-1 bg-muted rounded-lg p-1">
               {VIEW_MODES.map((mode) => (
                 <Button
                   key={mode}
@@ -118,7 +118,7 @@ export default function DiffViewerPage() {
                 <span className="text-red-600 dark:text-red-400">
                   -{result.stats.removedLines}
                 </span>
-                <span className="text-gray-500">
+                <span className="text-muted-foreground">
                   ={result.stats.unchangedLines}
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default function DiffViewerPage() {
               }}
             />
           ) : (
-            <div className="border rounded-md p-8 text-center text-gray-500 text-sm">
+            <div className="border rounded-md p-8 text-center text-muted-foreground text-sm">
               {t("emptyState")}
             </div>
           )}

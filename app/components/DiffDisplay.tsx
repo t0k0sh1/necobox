@@ -99,10 +99,10 @@ function SideBySideView({ lines, labels }: { lines: DiffLine[]; labels: DiffLabe
   return (
     <div className="grid grid-cols-2 gap-0 border rounded-md overflow-hidden font-mono text-sm">
       {/* 左列ヘッダー */}
-      <div className="bg-red-50 dark:bg-red-900/10 border-b border-r px-2 py-1 text-xs text-gray-500">
+      <div className="bg-red-50 dark:bg-red-900/10 border-b border-r px-2 py-1 text-xs text-muted-foreground">
         {labels.before}
       </div>
-      <div className="bg-green-50 dark:bg-green-900/10 border-b px-2 py-1 text-xs text-gray-500">
+      <div className="bg-green-50 dark:bg-green-900/10 border-b px-2 py-1 text-xs text-muted-foreground">
         {labels.after}
       </div>
 
@@ -114,7 +114,7 @@ function SideBySideView({ lines, labels }: { lines: DiffLine[]; labels: DiffLabe
               pair.left?.type ?? null
             )}`}
           >
-            <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-gray-400 select-none text-xs border-r bg-gray-50 dark:bg-gray-900">
+            <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-muted-foreground select-none text-xs border-r bg-card">
               {pair.left?.lineNumberBefore ?? ""}
             </span>
             <span className="px-2 py-0.5 whitespace-pre-wrap break-all flex-1">
@@ -127,7 +127,7 @@ function SideBySideView({ lines, labels }: { lines: DiffLine[]; labels: DiffLabe
               pair.right?.type ?? null
             )}`}
           >
-            <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-gray-400 select-none text-xs border-r bg-gray-50 dark:bg-gray-900">
+            <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-muted-foreground select-none text-xs border-r bg-card">
               {pair.right?.lineNumberAfter ?? ""}
             </span>
             <span className="px-2 py-0.5 whitespace-pre-wrap break-all flex-1">
@@ -149,13 +149,13 @@ function InlineView({ lines }: { lines: DiffLine[] }) {
           key={idx}
           className={`flex border-b ${getLineBgClass(line.type)}`}
         >
-          <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-gray-400 select-none text-xs border-r bg-gray-50 dark:bg-gray-900">
+          <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-muted-foreground select-none text-xs border-r bg-card">
             {line.lineNumberBefore ?? ""}
           </span>
-          <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-gray-400 select-none text-xs border-r bg-gray-50 dark:bg-gray-900">
+          <span className="w-10 shrink-0 text-right pr-2 py-0.5 text-muted-foreground select-none text-xs border-r bg-card">
             {line.lineNumberAfter ?? ""}
           </span>
-          <span className="w-6 shrink-0 text-center py-0.5 text-gray-500 select-none">
+          <span className="w-6 shrink-0 text-center py-0.5 text-muted-foreground select-none">
             {line.type === "added"
               ? "+"
               : line.type === "removed"
@@ -177,7 +177,7 @@ function UnifiedView({ result, noDifferencesLabel }: { result: DiffResult; noDif
 
   if (!unified) {
     return (
-      <div className="border rounded-md p-4 text-center text-gray-500 text-sm font-mono">
+      <div className="border rounded-md p-4 text-center text-muted-foreground text-sm font-mono">
         {noDifferencesLabel}
       </div>
     );

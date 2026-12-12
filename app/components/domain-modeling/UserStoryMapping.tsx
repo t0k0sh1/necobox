@@ -622,7 +622,7 @@ export function UserStoryMapping({ board, onBoardChange }: UserStoryMappingProps
           {/* ガイド開閉ボタン */}
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ml-auto"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-border bg-card text-muted-foreground hover:bg-accent transition-colors ml-auto"
             onClick={() => setGuideOpen(!guideOpen)}
           >
             <HelpCircle className="w-3.5 h-3.5" />
@@ -637,8 +637,8 @@ export function UserStoryMapping({ board, onBoardChange }: UserStoryMappingProps
 
         {/* 使い方ガイド（インライン折りたたみ） */}
         {guideOpen && (
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 shadow-sm shrink-0">
-            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">
+          <div className="rounded-lg border border-border bg-card p-4 shadow-sm shrink-0">
+            <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
               {t("guide.overviewText")}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -652,10 +652,10 @@ export function UserStoryMapping({ board, onBoardChange }: UserStoryMappingProps
                     }}
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-gray-800 dark:text-gray-200">
+                    <p className="text-xs font-semibold text-foreground">
                       {t(titleKey)}
                     </p>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed mt-0.5">
+                    <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
                       {t(descKey)}
                     </p>
                   </div>

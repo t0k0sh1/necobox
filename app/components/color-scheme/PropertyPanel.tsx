@@ -61,7 +61,7 @@ function Section({ title, defaultOpen = true, children }: SectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">
+      <CollapsibleTrigger className="flex w-full items-center justify-between py-2 text-sm font-semibold text-foreground hover:text-foreground">
         {title}
         <ChevronDown
           className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
@@ -100,7 +100,7 @@ export function PropertyPanel({
   const t = useTranslations("colorSchemeDesigner");
 
   return (
-    <div className="space-y-1 bg-white dark:bg-black rounded-lg border p-4">
+    <div className="space-y-1 bg-background rounded-lg border p-4">
       {/* Undo/Redo ボタン + スキーム管理 */}
       <div className="pb-3 border-b">
         <div className="flex items-center justify-end gap-1 mb-2">

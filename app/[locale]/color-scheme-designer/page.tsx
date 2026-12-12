@@ -454,7 +454,7 @@ export default function ColorSchemeDesignerPage() {
         <Breadcrumbs items={[{ label: t("breadcrumb") }]} />
         <div className="mt-4 mb-2">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             {t("description")}
           </p>
         </div>
@@ -463,8 +463,8 @@ export default function ColorSchemeDesignerPage() {
       {/* モバイル非対応メッセージ（768px未満） */}
       <div className="flex md:hidden flex-1 items-center justify-center p-8">
         <div className="text-center space-y-3">
-          <Monitor className="w-10 h-10 text-gray-400 dark:text-gray-500 mx-auto" />
-          <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+          <Monitor className="w-10 h-10 text-muted-foreground mx-auto" />
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {t("mobileUnsupported")}
           </p>
         </div>

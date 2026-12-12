@@ -70,7 +70,7 @@ export function ExportSection({ scheme }: ExportSectionProps) {
 
         <TabsContent value="text" className="mt-2">
           <div className="relative">
-            <pre className="text-[10px] bg-gray-50 dark:bg-gray-900 rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
+            <pre className="text-[10px] bg-card rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
               {textExport}
             </pre>
             <CopyBtn
@@ -83,7 +83,7 @@ export function ExportSection({ scheme }: ExportSectionProps) {
 
         <TabsContent value="css" className="mt-2">
           <div className="relative">
-            <pre className="text-[10px] bg-gray-50 dark:bg-gray-900 rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
+            <pre className="text-[10px] bg-card rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
               {cssExport}
             </pre>
             <CopyBtn
@@ -96,7 +96,7 @@ export function ExportSection({ scheme }: ExportSectionProps) {
 
         <TabsContent value="tailwind" className="mt-2">
           <div className="relative">
-            <pre className="text-[10px] bg-gray-50 dark:bg-gray-900 rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
+            <pre className="text-[10px] bg-card rounded-md p-3 overflow-x-auto max-h-40 whitespace-pre-wrap font-mono">
               {tailwindExport}
             </pre>
             <CopyBtn

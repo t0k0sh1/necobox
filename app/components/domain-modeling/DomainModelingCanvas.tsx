@@ -820,7 +820,7 @@ export const DomainModelingCanvas = forwardRef<CanvasHandle, DomainModelingCanva
   return (
     <div
       ref={containerRef}
-      className={`absolute inset-0 overflow-hidden bg-gray-50 dark:bg-gray-950 ${cursorClass} outline-none`}
+      className={`absolute inset-0 overflow-hidden bg-background ${cursorClass} outline-none`}
       tabIndex={0}
       role="application"
       aria-label={t("title")}
@@ -1032,10 +1032,10 @@ export const DomainModelingCanvas = forwardRef<CanvasHandle, DomainModelingCanva
       {isEmpty && toolMode === "select" && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="text-center space-y-3 max-w-md">
-            <p className="text-gray-400 dark:text-gray-500 text-lg font-medium">
+            <p className="text-muted-foreground text-lg font-medium">
               {t("emptyHint.title")}
             </p>
-            <div className="text-gray-400/80 dark:text-gray-600 text-sm space-y-1">
+            <div className="text-muted-foreground/70 text-sm space-y-1">
               <p>
                 {t("emptyHint.addFlow", { addFlowLabel: `+ ${t("toolbar.addFlow")}` })}
               </p>
@@ -1049,7 +1049,7 @@ export const DomainModelingCanvas = forwardRef<CanvasHandle, DomainModelingCanva
                 {t("emptyHint.addConnection", { addConnectionLabel: `→ ${t("toolbar.addConnection")}` })}
               </p>
             </div>
-            <p className="text-gray-400/60 dark:text-gray-600 text-xs pt-1">
+            <p className="text-muted-foreground/60 text-xs pt-1">
               {t("emptyHint.legendHint")}
             </p>
           </div>
@@ -1066,7 +1066,7 @@ export const DomainModelingCanvas = forwardRef<CanvasHandle, DomainModelingCanva
             role="dialog"
             aria-modal="true"
             aria-label={t("connection.categoryCollaboration")}
-            className="fixed z-50 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl p-3 w-[280px]"
+            className="fixed z-50 bg-card border border-border rounded-lg shadow-xl p-3 w-[280px]"
             style={{
               left: clampedScreenX,
               top: patternPopup.screenY + 12,
@@ -1122,7 +1122,7 @@ export const DomainModelingCanvas = forwardRef<CanvasHandle, DomainModelingCanva
               ))}
             </div>
             <button
-              className="w-full text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded px-2 py-1 transition-colors"
+              className="w-full text-xs text-muted-foreground hover:text-foreground border border-border rounded px-2 py-1 transition-colors"
               onClick={() => handlePatternChange(patternPopup.connId, undefined)}
             >
               {t("connection.clearPattern")}
@@ -1171,7 +1171,7 @@ function PatternButton({
       className={`flex-1 flex flex-col items-center gap-0.5 p-1.5 rounded-md border transition-colors text-left ${
         isSelected
           ? "border-current bg-opacity-10"
-          : "border-gray-200 dark:border-gray-700 hover:border-current hover:bg-opacity-5"
+          : "border-border hover:border-current hover:bg-opacity-5"
       }`}
       style={{ borderColor: isSelected ? color : undefined, color }}
       onClick={onClick}
@@ -1183,7 +1183,7 @@ function PatternButton({
       >
         {abbr}
       </span>
-      <span className="text-[9px] text-gray-600 dark:text-gray-400 text-center leading-tight">
+      <span className="text-[9px] text-muted-foreground text-center leading-tight">
         {label}
       </span>
     </button>

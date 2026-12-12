@@ -384,7 +384,7 @@ export function BusinessModelCanvas({ bmc, onBmcChange, onBmcSet }: BusinessMode
   return (
     <div
       ref={containerRef}
-      className={`absolute inset-0 overflow-hidden bg-gray-50 dark:bg-gray-950 ${cursorClass} outline-none`}
+      className={`absolute inset-0 overflow-hidden bg-background ${cursorClass} outline-none`}
       tabIndex={0}
       role="application"
       aria-label="Business Model Canvas"
@@ -450,7 +450,7 @@ export function BusinessModelCanvas({ bmc, onBmcChange, onBmcSet }: BusinessMode
           onPointerDown={handleLayoutResizeStart}
         >
           {/* 三角形のリサイズグリップ */}
-          <svg width="16" height="16" className="text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300 transition-colors">
+          <svg width="16" height="16" className="text-muted-foreground group-hover:text-foreground transition-colors">
             <path d="M14 2 L14 14 L2 14 Z" fill="currentColor" opacity="0.6" />
           </svg>
         </div>
@@ -471,30 +471,30 @@ export function BusinessModelCanvas({ bmc, onBmcChange, onBmcSet }: BusinessMode
       </div>
 
       {/* ズームコントロール（右下固定） */}
-      <div className="absolute bottom-4 right-4 flex items-center gap-1 bg-white/90 dark:bg-gray-800/90 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 px-1 py-0.5">
+      <div className="absolute bottom-4 right-4 flex items-center gap-1 bg-popover/90 rounded-lg shadow-md border border-border px-1 py-0.5">
         <button
           type="button"
-          className="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+          className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent transition-colors"
           onClick={zoomOut}
           aria-label="ズームアウト"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
-        <span className="text-xs font-mono w-10 text-center select-none text-gray-600 dark:text-gray-400">
+        <span className="text-xs font-mono w-10 text-center select-none text-muted-foreground">
           {Math.round(viewport.zoom * 100)}%
         </span>
         <button
           type="button"
-          className="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+          className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent transition-colors"
           onClick={zoomIn}
           aria-label="ズームイン"
         >
           <Plus className="w-3.5 h-3.5" />
         </button>
-        <div className="w-px h-4 bg-gray-300 dark:bg-gray-600 mx-0.5" />
+        <div className="w-px h-4 bg-border mx-0.5" />
         <button
           type="button"
-          className="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+          className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent transition-colors"
           onClick={resetView}
           aria-label="ビューをリセット"
         >

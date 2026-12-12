@@ -341,7 +341,7 @@ export function HttpStatusReference({
         width: size.width,
         height: size.height,
       }}
-      className="fixed bg-gray-900 text-white rounded-lg shadow-2xl z-[60] flex flex-col select-none"
+      className="fixed bg-popover text-popover-foreground border rounded-lg shadow-2xl z-[60] flex flex-col select-none"
     >
       {/* ヘッダー（ドラッグハンドル） */}
       <div
@@ -352,10 +352,10 @@ export function HttpStatusReference({
         tabIndex={0}
         onMouseDown={handleHeaderMouseDown}
         onKeyDown={handleHeaderKeyDown}
-        className="flex items-center justify-between px-3 py-2 bg-gray-800 rounded-t-lg cursor-move border-b border-gray-700 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
+        className="flex items-center justify-between px-3 py-2 bg-muted rounded-t-lg cursor-move border-b border-border shrink-0 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset"
       >
         <div className="flex items-center gap-2">
-          <GripHorizontal className="w-4 h-4 text-gray-400" aria-hidden="true" />
+          <GripHorizontal className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <span id="http-status-reference-title" className="font-semibold text-sm">
             {translations.title}
           </span>
@@ -364,7 +364,7 @@ export function HttpStatusReference({
           variant="ghost"
           size="sm"
           onClick={onClose}
-          className="h-6 w-6 p-0 hover:bg-gray-700 text-gray-400 hover:text-white"
+          className="h-6 w-6 p-0 hover:bg-accent text-muted-foreground hover:text-foreground"
           title={translations.close}
           aria-label={translations.close}
         >
@@ -373,23 +373,23 @@ export function HttpStatusReference({
       </div>
 
       {/* 検索ボックス */}
-      <div className="px-3 py-2 border-b border-gray-700 shrink-0">
+      <div className="px-3 py-2 border-b border-border shrink-0">
         <div className="relative">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" aria-hidden="true" />
+          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <Input
             ref={searchInputRef}
             type="text"
             placeholder={translations.search}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-8 pl-8 pr-8 bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 text-sm"
+            className="h-8 pl-8 pr-8 bg-card border-input text-foreground placeholder:text-muted-foreground text-sm"
             aria-label={translations.search}
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-700 text-gray-500 hover:text-gray-300"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
               aria-label={translations.clearSearch}
             >
               <X className="w-3.5 h-3.5" />
@@ -415,19 +415,19 @@ export function HttpStatusReference({
                   <button
                     type="button"
                     onClick={() => toggleCategoryCollapsed(category)}
-                    className="flex items-center gap-1 w-full text-left py-1 px-1 rounded hover:bg-gray-800 transition-colors"
+                    className="flex items-center gap-1 w-full text-left py-1 px-1 rounded hover:bg-accent transition-colors"
                     aria-expanded={!isCollapsed}
                     aria-label={categoryName}
                   >
                     {isCollapsed ? (
-                      <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                      <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                      <ChevronDown className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
                     )}
-                    <span className="text-xs font-semibold text-gray-300">
+                    <span className="text-xs font-semibold text-foreground">
                       {categoryName}
                     </span>
-                    <span className="text-xs text-gray-500 ml-1">
+                    <span className="text-xs text-muted-foreground ml-1">
                       ({codes.length})
                     </span>
                   </button>
@@ -440,11 +440,11 @@ export function HttpStatusReference({
                         return (
                           <div
                             key={code.code}
-                            className="flex items-center gap-2 w-full py-1 px-2 rounded hover:bg-gray-800 transition-colors group"
+                            className="flex items-center gap-2 w-full py-1 px-2 rounded hover:bg-accent transition-colors group"
                             title={`${code.code} - ${code.nameEn} / ${code.nameJa}`}
                           >
                             {/* コード番号 */}
-                            <span className="text-sm font-mono font-semibold text-blue-400 w-10 shrink-0">
+                            <span className="text-sm font-mono font-semibold text-primary w-10 shrink-0">
                               {code.code}
                             </span>
                             {/* MDNリンク */}
@@ -453,7 +453,7 @@ export function HttpStatusReference({
                                 href={mdnUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="shrink-0 p-0.5 rounded hover:bg-gray-700 text-gray-500 hover:text-blue-400 transition-colors"
+                                className="shrink-0 p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-primary transition-colors"
                                 title="MDN"
                                 aria-label={`MDN: ${code.code}`}
                               >
@@ -461,18 +461,18 @@ export function HttpStatusReference({
                               </a>
                             )}
                             {/* 名前 */}
-                            <span className="text-xs text-gray-300 truncate flex-1">
+                            <span className="text-xs text-foreground truncate flex-1">
                               {locale === "ja" ? (
                                 <>
-                                  <span className="text-gray-400">{code.nameEn}</span>
-                                  <span className="text-gray-500 mx-1">/</span>
+                                  <span className="text-muted-foreground">{code.nameEn}</span>
+                                  <span className="text-muted-foreground mx-1">/</span>
                                   <span>{code.nameJa}</span>
                                 </>
                               ) : (
                                 <>
                                   <span>{code.nameEn}</span>
-                                  <span className="text-gray-500 mx-1">/</span>
-                                  <span className="text-gray-400">{code.nameJa}</span>
+                                  <span className="text-muted-foreground mx-1">/</span>
+                                  <span className="text-muted-foreground">{code.nameJa}</span>
                                 </>
                               )}
                             </span>
@@ -480,12 +480,12 @@ export function HttpStatusReference({
                             <button
                               type="button"
                               onClick={() => handleCopyCode(code)}
-                              className="shrink-0 p-0.5 rounded hover:bg-gray-700 text-gray-500 hover:text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="shrink-0 p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
                               title={copiedCode === code.code ? translations.copied : translations.copy}
                               aria-label={`${translations.copy} ${code.code}`}
                             >
                               {copiedCode === code.code ? (
-                                <Check className="w-3.5 h-3.5 text-green-400" aria-hidden="true" />
+                                <Check className="w-3.5 h-3.5 text-green-600 dark:text-green-400" aria-hidden="true" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                               )}
@@ -500,7 +500,7 @@ export function HttpStatusReference({
             })}
           </div>
         ) : (
-          <div className="text-center text-gray-500 py-4 text-sm">
+          <div className="text-center text-muted-foreground py-4 text-sm">
             {translations.noResults}
           </div>
         )}
@@ -515,10 +515,10 @@ export function HttpStatusReference({
         tabIndex={0}
         onMouseDown={handleResizeMouseDown}
         onKeyDown={handleResizeKeyDown}
-        className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize group focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize group focus:outline-none focus:ring-2 focus:ring-ring"
       >
         <svg
-          className="w-3 h-3 absolute bottom-0.5 right-0.5 text-gray-500 group-hover:text-gray-300 group-focus:text-blue-400"
+          className="w-3 h-3 absolute bottom-0.5 right-0.5 text-muted-foreground group-hover:text-foreground group-focus:text-primary"
           fill="currentColor"
           viewBox="0 0 10 10"
           aria-hidden="true"

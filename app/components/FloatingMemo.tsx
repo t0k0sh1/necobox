@@ -274,7 +274,7 @@ export function FloatingMemo({
         width: size.width,
         height: size.height,
       }}
-      className="fixed bg-gray-900 text-white rounded-lg shadow-2xl z-[60] flex flex-col select-none"
+      className="fixed bg-popover text-popover-foreground border rounded-lg shadow-2xl z-[60] flex flex-col select-none"
     >
       {/* ヘッダー（ドラッグハンドル） */}
       <div
@@ -285,10 +285,10 @@ export function FloatingMemo({
         tabIndex={0}
         onMouseDown={handleHeaderMouseDown}
         onKeyDown={handleHeaderKeyDown}
-        className="flex items-center justify-between px-3 py-2 bg-gray-800 rounded-t-lg cursor-move border-b border-gray-700 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
+        className="flex items-center justify-between px-3 py-2 bg-muted rounded-t-lg cursor-move border-b border-border shrink-0 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset"
       >
         <div className="flex items-center gap-2">
-          <GripHorizontal className="w-4 h-4 text-gray-400" aria-hidden="true" />
+          <GripHorizontal className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <span id="floating-memo-title" className="font-semibold text-sm">{translations.title}</span>
         </div>
         <div className="flex items-center gap-1">
@@ -297,12 +297,12 @@ export function FloatingMemo({
             size="sm"
             onClick={handleCopy}
             disabled={!content}
-            className="h-6 w-6 p-0 hover:bg-gray-700 text-gray-400 hover:text-white disabled:opacity-30"
+            className="h-6 w-6 p-0 hover:bg-accent text-muted-foreground hover:text-foreground disabled:opacity-30"
             title={isCopied ? translations.copied : translations.copy}
             aria-label={isCopied ? translations.copied : translations.copy}
           >
             {isCopied ? (
-              <Check className="w-3.5 h-3.5 text-green-400" aria-hidden="true" />
+              <Check className="w-3.5 h-3.5 text-green-600 dark:text-green-400" aria-hidden="true" />
             ) : (
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
             )}
@@ -311,7 +311,7 @@ export function FloatingMemo({
             variant="ghost"
             size="sm"
             onClick={handleClear}
-            className="h-6 w-6 p-0 hover:bg-gray-700 text-gray-400 hover:text-white"
+            className="h-6 w-6 p-0 hover:bg-accent text-muted-foreground hover:text-foreground"
             title={translations.clear}
             aria-label={translations.clear}
           >
@@ -321,7 +321,7 @@ export function FloatingMemo({
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="h-6 w-6 p-0 hover:bg-gray-700 text-gray-400 hover:text-white"
+            className="h-6 w-6 p-0 hover:bg-accent text-muted-foreground hover:text-foreground"
             title={translations.close}
             aria-label={translations.close}
           >
@@ -337,7 +337,7 @@ export function FloatingMemo({
           onChange={(e) => setContent(e.target.value)}
           placeholder={translations.placeholder}
           aria-label={translations.title}
-          className="h-full w-full bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 resize-none text-sm"
+          className="h-full w-full bg-card border-input text-foreground placeholder:text-muted-foreground resize-none text-sm"
         />
       </div>
 
@@ -350,10 +350,10 @@ export function FloatingMemo({
         tabIndex={0}
         onMouseDown={handleResizeMouseDown}
         onKeyDown={handleResizeKeyDown}
-        className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize group focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize group focus:outline-none focus:ring-2 focus:ring-ring"
       >
         <svg
-          className="w-3 h-3 absolute bottom-0.5 right-0.5 text-gray-500 group-hover:text-gray-300 group-focus:text-blue-400"
+          className="w-3 h-3 absolute bottom-0.5 right-0.5 text-muted-foreground group-hover:text-foreground group-focus:text-primary"
           fill="currentColor"
           viewBox="0 0 10 10"
           aria-hidden="true"

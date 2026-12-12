@@ -46,14 +46,14 @@ export function ColorMappingsList({
           {mappedElements.map((elementId) => (
             <div
               key={elementId}
-              className="flex items-center justify-between pl-2 pr-1 py-0.5 rounded text-[11px] bg-gray-50 dark:bg-gray-900"
+              className="flex items-center justify-between pl-2 pr-1 py-0.5 rounded text-[11px] bg-card"
             >
-              <span className="text-gray-600 dark:text-gray-400">
+              <span className="text-muted-foreground">
                 {ELEMENT_LABELS[elementId] ?? elementId}
               </span>
               <button
                 type="button"
-                className="text-gray-400 hover:text-red-500 dark:hover:text-red-400 p-0.5"
+                className="text-muted-foreground hover:text-red-500 dark:hover:text-red-400 p-0.5"
                 onClick={() => onRemoveMapping(elementId)}
                 aria-label={t("removeMapping", { element: ELEMENT_LABELS[elementId] ?? elementId })}
               >
