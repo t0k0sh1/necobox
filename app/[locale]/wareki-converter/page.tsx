@@ -209,12 +209,12 @@ export default function WarekiConverterPage() {
           {/* 結果表示 */}
           {result?.success && (
             <div className="space-y-4">
-              <div className="bg-gray-50 dark:bg-gray-900 border rounded-md p-6">
+              <div className="bg-card border rounded-md p-6">
                 <div className="text-center space-y-3">
                   {/* 和暦結果 (西暦→和暦の場合) */}
                   {activeTab === "gregorianToWareki" && result.wareki && (
                     <>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-muted-foreground">
                         {t("result.wareki")}
                       </p>
                       <p className="text-2xl font-semibold">
@@ -228,7 +228,7 @@ export default function WarekiConverterPage() {
                   {/* 西暦結果 (和暦→西暦の場合) */}
                   {activeTab === "warekiToGregorian" && result.gregorian && (
                     <>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-muted-foreground">
                         {t("result.gregorian")}
                       </p>
                       <p className="text-2xl font-semibold">
@@ -240,7 +240,7 @@ export default function WarekiConverterPage() {
 
                   {/* 曜日 */}
                   {result.gregorian && (
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       {t("result.weekday")}:{" "}
                       {getWeekdayName(result.gregorian.weekday)}
                     </p>
