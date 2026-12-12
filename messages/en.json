@@ -512,7 +512,8 @@
       "year": "Year",
       "month": "Month",
       "day": "Day",
-      "era": "Era"
+      "era": "Era",
+      "date": "Date"
     },
     "era": {
       "meiji": "Meiji",
@@ -554,7 +555,8 @@
       "year": "Year",
       "month": "Month",
       "day": "Day",
-      "era": "Era"
+      "era": "Era",
+      "date": "Date of birth"
     },
     "result": {
       "birthDate": "Birth Date",
