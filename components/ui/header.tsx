@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from '@/i18n/routing';
+import Image from "next/image";
 import { useTranslations } from 'next-intl';
 import { CommandPalette } from "@/components/CommandPalette";
 import { ModeToggle } from "./mode-toggle";
@@ -16,11 +17,15 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ToolNavigationMenu />
           <Link href="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight hover:opacity-80 transition-opacity">
-            <span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-primary text-primary-foreground">
-              <svg viewBox="0 0 32 32" className="size-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 21v-9l4 4 4-4 4 4v5" />
-              </svg>
-            </span>
+            {/* favicon と同じ「箱の中の猫」。名前はリンクの文字で伝わるので装飾扱い */}
+            <Image
+              src="/logo.png"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="size-8 rounded-full"
+            />
             {t('siteName')}
           </Link>
         </div>
