@@ -30,7 +30,7 @@ export default function KnowledgeHubPage() {
           {/* チートシートへの相互リンクバナー */}
           <div className="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg text-sm">
             <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-foreground">
               {t("relatedCheatsheets")}{" "}
               <Link
                 href="/cheatsheets"

@@ -92,7 +92,7 @@ export function getDeadlineDisplay(
  * 期限バッジの色クラスを返す
  */
 export function getDeadlineBadgeClass(deadline: string | null): string {
-  if (!deadline) return "bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300";
+  if (!deadline) return "bg-muted text-muted-foreground";
 
   const now = new Date();
   now.setHours(0, 0, 0, 0);

@@ -81,7 +81,7 @@ export function TaskCard({
           onDelete(task.id);
         }
       }}
-      className="group rounded-md border bg-white dark:bg-gray-900 shadow-sm overflow-visible select-none focus:outline-none focus:ring-2 focus:ring-primary/50"
+      className="group rounded-md border bg-card shadow-sm overflow-visible select-none focus:outline-none focus:ring-2 focus:ring-primary/50"
       aria-label={task.title}
       aria-describedby={task.description ? `task-desc-${task.id}` : undefined}
     >

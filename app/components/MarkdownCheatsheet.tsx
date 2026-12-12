@@ -45,8 +45,8 @@ const CATEGORY_COLORS: Record<
   },
   blockquotes: {
     badge:
-      "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300",
-    bg: "border-gray-200 dark:border-gray-700",
+      "bg-muted text-foreground",
+    bg: "border-border",
   },
   gfm_extensions: {
     badge:
@@ -72,13 +72,13 @@ const config: CheatsheetConfig<MarkdownCategory, MarkdownSyntax> = {
   getCopyText: (s) => s.markdownSource,
   renderItemContent: (s, locale) => (
     <>
-      <code className="text-sm font-mono font-bold text-gray-900 dark:text-gray-100 shrink-0">
+      <code className="text-sm font-mono font-bold text-foreground shrink-0">
         {s.syntax}
       </code>
-      <span className="text-sm text-gray-600 dark:text-gray-400 truncate">
+      <span className="text-sm text-muted-foreground truncate">
         {locale === "ja" ? s.nameJa : s.nameEn}
       </span>
-      <span className="text-xs text-gray-400 dark:text-gray-500 truncate hidden md:inline flex-1">
+      <span className="text-xs text-muted-foreground truncate hidden md:inline flex-1">
         {locale === "ja" ? s.descriptionJa : s.descriptionEn}
       </span>
     </>
@@ -86,27 +86,27 @@ const config: CheatsheetConfig<MarkdownCategory, MarkdownSyntax> = {
   renderItemDetail: (s, locale, t) => (
     <div className="space-y-3">
       {/* 説明 */}
-      <p className="text-sm text-gray-600 dark:text-gray-400">
+      <p className="text-sm text-muted-foreground">
         {locale === "ja" ? s.descriptionJa : s.descriptionEn}
       </p>
 
       {/* ソース */}
       <div>
-        <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+        <div className="text-xs font-medium text-muted-foreground mb-1">
           {t("source")}
         </div>
-        <pre className="text-xs font-mono bg-gray-100 dark:bg-gray-800 p-3 rounded overflow-x-auto">
+        <pre className="text-xs font-mono bg-muted p-3 rounded overflow-x-auto">
           {s.markdownSource}
         </pre>
       </div>
 
       {/* プレビュー（renderedHtmlをテキスト表示） */}
       <div>
-        <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+        <div className="text-xs font-medium text-muted-foreground mb-1">
           {t("preview")}
         </div>
-        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded p-3 overflow-x-auto">
-          <code className="text-xs font-mono text-gray-700 dark:text-gray-300 whitespace-pre-wrap break-all">
+        <div className="bg-card border border-border rounded p-3 overflow-x-auto">
+          <code className="text-xs font-mono text-foreground whitespace-pre-wrap break-all">
             {s.renderedHtml}
           </code>
         </div>

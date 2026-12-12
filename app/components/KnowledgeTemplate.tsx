@@ -84,7 +84,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
         return (
           <code
             key={i}
-            className="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5 text-gray-900 dark:text-gray-100"
+            className="text-sm font-mono bg-muted rounded px-1.5 py-0.5 text-foreground"
           >
             {part.slice(1, -1)}
           </code>
@@ -98,7 +98,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
     <div className="space-y-4">
       {/* 検索バー */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           type="text"
           placeholder={t("searchPlaceholder")}
@@ -110,7 +110,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
 
       {/* 検索結果なし */}
       {!hasResults && (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-muted-foreground">
           {t("noResults")}
         </div>
       )}
@@ -123,21 +123,21 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
           return (
             <div
               key={item.id}
-              className="border rounded-lg overflow-hidden border-gray-200 dark:border-gray-700"
+              className="border rounded-lg overflow-hidden border-border"
             >
               {/* カードヘッダー */}
               <button
                 onClick={() => toggleItem(item.id)}
                 aria-expanded={isExpanded}
                 aria-label={getSituation(item)}
-                className="w-full flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-3 bg-muted/50 hover:bg-muted transition-colors text-left"
               >
                 {isExpanded ? (
-                  <ChevronDown className="w-4 h-4 shrink-0 text-gray-500" />
+                  <ChevronDown className="w-4 h-4 shrink-0 text-muted-foreground" />
                 ) : (
-                  <ChevronRight className="w-4 h-4 shrink-0 text-gray-500" />
+                  <ChevronRight className="w-4 h-4 shrink-0 text-muted-foreground" />
                 )}
-                <span className="font-medium text-sm text-gray-900 dark:text-gray-100 flex-1">
+                <span className="font-medium text-sm text-foreground flex-1">
                   {getSituation(item)}
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -154,7 +154,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
 
               {/* カードボディ */}
               {isExpanded && (
-                <div className="px-4 py-4 space-y-4 bg-white dark:bg-black">
+                <div className="px-4 py-4 space-y-4 bg-background">
                   {/* 注意事項 */}
                   {getWarning(item) && (
                     <div className="flex items-start gap-2 px-3 py-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-md text-sm text-amber-800 dark:text-amber-300">
@@ -164,7 +164,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
                   )}
 
                   {/* 解説テキスト */}
-                  <p className="text-base text-gray-800 dark:text-gray-200 leading-relaxed">
+                  <p className="text-base text-foreground leading-relaxed">
                     {renderWithCode(getExplanation(item))}
                   </p>
 
@@ -179,16 +179,16 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
 
                       return (
                         <div key={snippetId} className="space-y-1">
-                          <div className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                          <div className="text-sm font-semibold text-foreground">
                             {snippetLabel}
                           </div>
                           <div className="relative group">
                             {isMultiline(snippet.code) ? (
-                              <pre className="block text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 pr-10 text-gray-900 dark:text-gray-100 overflow-x-auto">
+                              <pre className="block text-sm font-mono bg-muted rounded px-3 py-2 pr-10 text-foreground overflow-x-auto">
                                 <code>{snippet.code}</code>
                               </pre>
                             ) : (
-                              <code className="block text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 pr-10 text-gray-900 dark:text-gray-100 overflow-x-auto">
+                              <code className="block text-sm font-mono bg-muted rounded px-3 py-2 pr-10 text-foreground overflow-x-auto">
                                 {snippet.code}
                               </code>
                             )}
@@ -217,7 +217,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
                             </Button>
                           </div>
                           {snippetNote && (
-                            <p className="text-sm text-gray-600 dark:text-gray-400 ml-1">
+                            <p className="text-sm text-muted-foreground ml-1">
                               {snippetNote}
                             </p>
                           )}
@@ -254,7 +254,7 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
                 <div key={name} className="space-y-1">
                   <Label
                     htmlFor={inputId}
-                    className="text-sm font-medium text-gray-700 dark:text-gray-200"
+                    className="text-sm font-medium text-foreground"
                   >
                     {displayLabel}
                   </Label>
@@ -277,10 +277,10 @@ export function KnowledgeTemplate({ config }: KnowledgeTemplateProps) {
 
           {/* プレビュー */}
           <div className="space-y-1">
-            <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
+            <div className="text-xs font-medium text-muted-foreground">
               {t("placeholderDialog.preview")}
             </div>
-            <code className="block text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-gray-900 dark:text-gray-100 break-all">
+            <code className="block text-sm font-mono bg-muted rounded px-3 py-2 text-foreground break-all">
               {previewCommand}
             </code>
           </div>

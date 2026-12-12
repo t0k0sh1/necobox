@@ -675,7 +675,7 @@ describe("column-filter", () => {
       );
       const html = renderResult(result);
       // 2列目（/api）は通常表示、他はグレー
-      expect(html).toContain('class="text-gray-400"');
+      expect(html).toContain('class="text-muted-foreground"');
       expect(html).toContain("/api");
     });
 
@@ -778,7 +778,7 @@ describe("column-filter", () => {
       );
       const html = renderResult(result);
       // すべてグレー表示
-      expect(html.match(/text-gray-400/g)?.length).toBeGreaterThanOrEqual(3);
+      expect(html.match(/text-muted-foreground/g)?.length).toBeGreaterThanOrEqual(3);
     });
 
     it("ターゲット列が空のSetの場合はすべての列を表示", () => {
@@ -848,7 +848,7 @@ describe("column-filter", () => {
       );
       const html = renderResult(result);
       // 1列目と3列目は通常、2列目と4列目はグレー
-      const grayMatches = html.match(/text-gray-400/g);
+      const grayMatches = html.match(/text-muted-foreground/g);
       expect(grayMatches).toBeTruthy();
     });
   });

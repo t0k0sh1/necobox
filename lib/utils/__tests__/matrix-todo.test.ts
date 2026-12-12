@@ -117,7 +117,7 @@ describe("matrix-todo", () => {
   describe("getDeadlineBadgeClass", () => {
     it("nullの場合はグレーのクラスを返す", () => {
       const cls = getDeadlineBadgeClass(null);
-      expect(cls).toContain("bg-gray-200");
+      expect(cls).toContain("bg-muted");
     });
 
     it("期限切れの場合は赤のクラスを返す", () => {

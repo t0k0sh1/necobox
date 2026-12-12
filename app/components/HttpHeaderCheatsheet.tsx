@@ -57,7 +57,7 @@ const DIRECTION_COLORS: Record<HttpHeader["direction"], string> = {
   response:
     "bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400",
   both:
-    "bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-400",
+    "bg-muted/60 text-muted-foreground",
 };
 
 const DIRECTION_LABELS: Record<HttpHeader["direction"], string> = {
@@ -83,7 +83,7 @@ const config: CheatsheetConfig<HttpHeaderCategory, HttpHeader> = {
   getCopyText: (h) => h.header,
   renderItemContent: (h, locale) => (
     <>
-      <code className="text-sm font-mono font-bold text-gray-900 dark:text-gray-100 shrink-0">
+      <code className="text-sm font-mono font-bold text-foreground shrink-0">
         {h.header}
       </code>
       {/* directionバッジ */}
@@ -92,10 +92,10 @@ const config: CheatsheetConfig<HttpHeaderCategory, HttpHeader> = {
       >
         {DIRECTION_LABELS[h.direction]}
       </span>
-      <span className="text-sm text-gray-600 dark:text-gray-400 truncate">
+      <span className="text-sm text-muted-foreground truncate">
         {locale === "ja" ? h.nameJa : h.nameEn}
       </span>
-      <span className="text-xs text-gray-400 dark:text-gray-500 truncate hidden md:inline flex-1">
+      <span className="text-xs text-muted-foreground truncate hidden md:inline flex-1">
         {locale === "ja" ? h.descriptionJa : h.descriptionEn}
       </span>
     </>
@@ -103,16 +103,16 @@ const config: CheatsheetConfig<HttpHeaderCategory, HttpHeader> = {
   renderItemDetail: (h, locale, t) => (
     <>
       {/* 説明 */}
-      <p className="text-sm text-gray-600 dark:text-gray-400">
+      <p className="text-sm text-muted-foreground">
         {locale === "ja" ? h.descriptionJa : h.descriptionEn}
       </p>
 
       {/* 例 */}
       <div className="text-xs">
-        <span className="font-medium text-gray-500 dark:text-gray-400">
+        <span className="font-medium text-muted-foreground">
           {t("example")}:{" "}
         </span>
-        <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-gray-800 dark:text-gray-200">
+        <code className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-foreground">
           {h.exampleValue}
         </code>
       </div>
