@@ -49,7 +49,7 @@ export function ServiceStatusCard({
       case "down":
         return "bg-red-500";
       default:
-        return "bg-gray-400";
+        return "bg-muted-foreground";
     }
   };
 
@@ -80,7 +80,7 @@ export function ServiceStatusCard({
   };
 
   const getResponseTimeColor = (ms?: number) => {
-    if (ms === undefined) return "text-gray-400";
+    if (ms === undefined) return "text-muted-foreground";
     if (ms < 200) return "text-green-600 dark:text-green-400";
     if (ms < 500) return "text-orange-600 dark:text-orange-400";
     return "text-red-600 dark:text-red-400";
@@ -172,18 +172,18 @@ export function ServiceStatusCard({
 
   return (
     <div
-      className={`border border-gray-200 dark:border-gray-800 border-l-4 ${getBorderColor(service.status)} rounded-lg p-4 bg-white dark:bg-gray-950 hover:shadow-md transition-shadow`}
+      className={`border border-border border-l-4 ${getBorderColor(service.status)} rounded-lg p-4 bg-card hover:shadow-md transition-shadow`}
     >
       {/* ヘッダー: アイコン + サービス名 + アクションボタン */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 flex-1 min-w-0">
           {createElement(getServiceIcon(service.id), {
             className:
-              "w-5 h-5 mt-0.5 flex-shrink-0 text-gray-600 dark:text-gray-400",
+              "w-5 h-5 mt-0.5 flex-shrink-0 text-muted-foreground",
           })}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-gray-900 dark:text-gray-100 truncate">
+              <h3 className="font-semibold text-foreground truncate">
                 {service.name}
               </h3>
               {upcomingMaintenance && (
@@ -230,7 +230,7 @@ export function ServiceStatusCard({
                 <div
                   className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${getStatusColor(service.status)}`}
                 />
-                <span className="text-sm text-gray-600 dark:text-gray-400">
+                <span className="text-sm text-muted-foreground">
                   {getStatusText(service.status)}
                 </span>
               </div>
@@ -245,7 +245,7 @@ export function ServiceStatusCard({
 
             {/* 最終チェック時刻 */}
             {service.lastChecked && (
-              <p className="text-xs text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 {t("lastChecked", {
                   time: formatRelativeTime(
                     new Date(service.lastChecked),
@@ -266,7 +266,7 @@ export function ServiceStatusCard({
                   href={downdetectorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-md w-8 h-8 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  className="inline-flex items-center justify-center rounded-md w-8 h-8 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                   <Activity className="w-4 h-4" />
                 </a>
@@ -283,7 +283,7 @@ export function ServiceStatusCard({
                   href={service.statusGatorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-md w-8 h-8 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  className="inline-flex items-center justify-center rounded-md w-8 h-8 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                   <BarChart3 className="w-4 h-4" />
                 </a>
@@ -311,7 +311,7 @@ export function ServiceStatusCard({
               href={service.statusUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md w-8 h-8 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center justify-center rounded-md w-8 h-8 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
               title={t("viewStatusPage")}
             >
               <ExternalLink className="w-4 h-4" />
@@ -324,13 +324,13 @@ export function ServiceStatusCard({
 
       {/* コンポーネント別ステータス */}
       {service.components && service.components.length > 0 && (
-        <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+        <div className="mt-3 pt-3 border-t border-border">
           <button
             type="button"
             onClick={() => setIsComponentsOpen(!isComponentsOpen)}
             aria-expanded={isComponentsOpen}
             aria-controls="components-list"
-            className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors w-full"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors w-full"
           >
             {isComponentsOpen ? (
               <ChevronDown className="w-3.5 h-3.5" />
@@ -338,7 +338,7 @@ export function ServiceStatusCard({
               <ChevronRight className="w-3.5 h-3.5" />
             )}
             <span>{t("components")}</span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <span className="text-muted-foreground">
               ({t("componentsCount", {
                 ok: String(componentsOk),
                 total: String(componentsTotal),
@@ -355,7 +355,7 @@ export function ServiceStatusCard({
                   <div
                     className={`w-2 h-2 rounded-full flex-shrink-0 ${getStatusColor(component.status)}`}
                   />
-                  <span className="text-gray-600 dark:text-gray-400 truncate">
+                  <span className="text-muted-foreground truncate">
                     {component.name}
                   </span>
                 </div>

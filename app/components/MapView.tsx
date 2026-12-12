@@ -91,10 +91,10 @@ export function MapView({ lat, lon, city, country }: MapViewProps) {
   if (!isClient) {
     return (
       <div
-        className="w-full h-[400px] rounded-md border border-gray-200 dark:border-gray-700 z-0 flex items-center justify-center"
+        className="w-full h-[400px] rounded-md border border-border z-0 flex items-center justify-center"
         style={{ minHeight: "400px" }}
       >
-        <span className="text-gray-500 dark:text-gray-400">
+        <span className="text-muted-foreground">
           {t("loading.map") || "Loading map..."}
         </span>
       </div>
@@ -104,7 +104,7 @@ export function MapView({ lat, lon, city, country }: MapViewProps) {
   return (
     <div
       ref={mapContainerRef}
-      className="w-full h-[400px] rounded-md border border-gray-200 dark:border-gray-700 z-0"
+      className="w-full h-[400px] rounded-md border border-border z-0"
       style={{ minHeight: "400px" }}
     />
   );

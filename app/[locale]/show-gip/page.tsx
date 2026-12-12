@@ -41,7 +41,7 @@ export default function ShowGipPage() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <p className="text-gray-600 dark:text-gray-400 mb-2">{t('yourIpAddress')}</p>
+                  <p className="text-muted-foreground mb-2">{t('yourIpAddress')}</p>
                   <div className="flex items-center gap-3">
                     <p className="text-2xl font-mono font-semibold">{ip}</p>
                     <CopyButton text={ip} />

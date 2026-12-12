@@ -27,8 +27,8 @@ export function CategoryChips({
         className={cn(
           "flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
           selected === "all"
-            ? "bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
-            : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
+            ? "bg-foreground text-background"
+            : "bg-muted text-muted-foreground hover:bg-accent"
         )}
       >
         {t("categories.all")} ({totalCount})
@@ -41,8 +41,8 @@ export function CategoryChips({
           className={cn(
             "flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
             selected === category
-              ? "bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
-              : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
+              ? "bg-foreground text-background"
+              : "bg-muted text-muted-foreground hover:bg-accent"
           )}
         >
           {t(`categories.${category}`)} ({count})
