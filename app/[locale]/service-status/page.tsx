@@ -61,10 +61,10 @@ export default function ServiceStatusPage() {
             <Breadcrumbs items={breadcrumbItems} />
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+                <h1 className="text-2xl font-bold text-foreground">
                   {t("title")}
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400 mt-1">
+                <p className="text-muted-foreground mt-1">
                   {t("description")}
                 </p>
               </div>
@@ -102,14 +102,14 @@ export default function ServiceStatusPage() {
                   {Array.from({ length: 12 }).map((_, i) => (
                     <div
                       key={i}
-                      className="border border-gray-200 dark:border-gray-800 border-l-4 border-l-gray-300 dark:border-l-gray-600 rounded-lg p-4 bg-white dark:bg-gray-950 animate-pulse"
+                      className="border border-border border-l-4 border-l-gray-300 dark:border-l-gray-600 rounded-lg p-4 bg-card animate-pulse"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700" />
+                        <div className="w-5 h-5 rounded bg-muted-foreground/20" />
                         <div className="flex-1 space-y-2">
-                          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-24" />
-                          <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-16" />
-                          <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-20" />
+                          <div className="h-4 bg-muted-foreground/20 rounded w-24" />
+                          <div className="h-3 bg-muted-foreground/20 rounded w-16" />
+                          <div className="h-3 bg-muted-foreground/20 rounded w-20" />
                         </div>
                       </div>
                     </div>

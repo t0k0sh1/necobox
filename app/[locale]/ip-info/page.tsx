@@ -222,9 +222,9 @@ export default function IPInfoPage() {
               <TabsContent value="basic" className="space-y-4 mt-4">
                 <div className="space-y-3">
                   {data.basicInfo?.ip && (
-                    <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                    <div className="flex items-center justify-between p-3 bg-card rounded-md border">
                       <div className="flex-1">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-muted-foreground">
                           {t("basicInfo.ipAddress")}
                         </p>
                         <p className="text-lg font-mono font-semibold">
@@ -235,9 +235,9 @@ export default function IPInfoPage() {
                     </div>
                   )}
                   {data.basicInfo?.hostname && (
-                    <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                    <div className="flex items-center justify-between p-3 bg-card rounded-md border">
                       <div className="flex-1">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-muted-foreground">
                           {t("basicInfo.hostname")}
                         </p>
                         <p className="text-lg font-mono font-semibold">
@@ -249,9 +249,9 @@ export default function IPInfoPage() {
                   )}
                   {data.basicInfo?.reverseDNS &&
                     data.basicInfo.reverseDNS.length > 0 && (
-                      <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="flex items-center justify-between p-3 bg-card rounded-md border">
                         <div className="flex-1">
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
+                          <p className="text-sm text-muted-foreground">
                             {t("basicInfo.reverseDNS")}
                           </p>
                           <p className="text-lg font-mono font-semibold">
@@ -266,7 +266,7 @@ export default function IPInfoPage() {
                   {!data.basicInfo?.ip &&
                     !data.basicInfo?.hostname &&
                     !data.basicInfo?.reverseDNS && (
-                      <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                      <p className="text-muted-foreground text-center py-4">
                         {t("noData")}
                       </p>
                     )}
@@ -278,8 +278,8 @@ export default function IPInfoPage() {
                 {data.geoip ? (
                   <div className="space-y-3">
                     {data.geoip.country && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.country")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -288,8 +288,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.region && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.region")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -298,8 +298,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.city && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.city")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -308,8 +308,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {(data.geoip.lat || data.geoip.lon) && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.latitude")} / {t("geoipInfo.longitude")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -318,8 +318,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.lat && data.geoip.lon && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground mb-2">
                           {t("geoipInfo.map")}
                         </p>
                         <MapView
@@ -331,8 +331,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.timezone && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.timezone")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -341,8 +341,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.isp && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.isp")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -351,16 +351,16 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.geoip.as && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.as")}
                         </p>
                         <p className="text-lg font-semibold">{data.geoip.as}</p>
                       </div>
                     )}
                     {data.geoip.asname && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("geoipInfo.asname")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -369,7 +369,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {(data.ip || data.basicInfo?.ip) && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <a
                           href={`https://db-ip.com/${encodeURIComponent(data.ip || data.basicInfo?.ip || "")}`}
                           target="_blank"
@@ -383,7 +383,7 @@ export default function IPInfoPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                  <p className="text-muted-foreground text-center py-4">
                     {t("noData")}
                   </p>
                 )}
@@ -394,7 +394,7 @@ export default function IPInfoPage() {
                 {data.whois ? (
                   <div className="space-y-3">
                     {typeof data.whois === "string" ? (
-                      <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-4 bg-card rounded-md border">
                         <div className="flex items-center justify-between mb-2">
                           <p className="text-sm font-medium">
                             {t("whoisInfo.raw")}
@@ -411,8 +411,8 @@ export default function IPInfoPage() {
                           data.whois !== null &&
                           "ip" in data.whois &&
                           typeof data.whois.ip === "string" && (
-                            <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <div className="p-3 bg-card rounded-md border">
+                              <p className="text-sm text-muted-foreground">
                                 IP
                               </p>
                               <p className="text-lg font-semibold">
@@ -424,8 +424,8 @@ export default function IPInfoPage() {
                           data.whois !== null &&
                           "country" in data.whois &&
                           typeof data.whois.country === "string" && (
-                            <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <div className="p-3 bg-card rounded-md border">
+                              <p className="text-sm text-muted-foreground">
                                 {t("geoipInfo.country")}
                               </p>
                               <p className="text-lg font-semibold">
@@ -437,8 +437,8 @@ export default function IPInfoPage() {
                           data.whois !== null &&
                           "isp" in data.whois &&
                           typeof data.whois.isp === "string" && (
-                            <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <div className="p-3 bg-card rounded-md border">
+                              <p className="text-sm text-muted-foreground">
                                 {t("geoipInfo.isp")}
                               </p>
                               <p className="text-lg font-semibold">
@@ -450,8 +450,8 @@ export default function IPInfoPage() {
                           data.whois !== null &&
                           "as" in data.whois &&
                           typeof data.whois.as === "string" && (
-                            <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <div className="p-3 bg-card rounded-md border">
+                              <p className="text-sm text-muted-foreground">
                                 {t("geoipInfo.as")}
                               </p>
                               <p className="text-lg font-semibold">
@@ -463,7 +463,7 @@ export default function IPInfoPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                  <p className="text-muted-foreground text-center py-4">
                     {t("noData")}
                   </p>
                 )}
@@ -474,7 +474,7 @@ export default function IPInfoPage() {
                 {data.dns && Object.keys(data.dns).length > 0 ? (
                   <div className="space-y-4">
                     {data.dns.a && data.dns.a.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.aRecords")}
                         </p>
@@ -488,7 +488,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.aaaa && data.dns.aaaa.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.aaaaRecords")}
                         </p>
@@ -502,7 +502,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.mx && data.dns.mx.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.mxRecords")}
                         </p>
@@ -516,7 +516,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.txt && data.dns.txt.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.txtRecords")}
                         </p>
@@ -533,7 +533,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.ns && data.dns.ns.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.nsRecords")}
                         </p>
@@ -547,7 +547,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.cname && data.dns.cname.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.cnameRecords")}
                         </p>
@@ -561,7 +561,7 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.dns.soa && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                      <div className="p-3 bg-card rounded-md border">
                         <p className="text-sm font-medium mb-2">
                           {t("dnsInfo.soaRecord")}
                         </p>
@@ -578,7 +578,7 @@ export default function IPInfoPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                  <p className="text-muted-foreground text-center py-4">
                     {t("noData")}
                   </p>
                 )}
@@ -589,8 +589,8 @@ export default function IPInfoPage() {
                 {data.ssl ? (
                   <div className="space-y-3">
                     {data.ssl.issuer && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("sslInfo.issuer")}
                         </p>
                         <p className="text-lg font-semibold break-words">
@@ -599,8 +599,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.ssl.subject && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("sslInfo.subject")}
                         </p>
                         <p className="text-lg font-semibold break-words">
@@ -609,8 +609,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.ssl.validFrom && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("sslInfo.validFrom")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -619,8 +619,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.ssl.validTo && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground">
                           {t("sslInfo.validTo")}
                         </p>
                         <p className="text-lg font-semibold">
@@ -629,8 +629,8 @@ export default function IPInfoPage() {
                       </div>
                     )}
                     {data.ssl.san && data.ssl.san.length > 0 && (
-                      <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                      <div className="p-3 bg-card rounded-md border">
+                        <p className="text-sm text-muted-foreground mb-2">
                           {t("sslInfo.san")}
                         </p>
                         <div className="space-y-1">
@@ -644,7 +644,7 @@ export default function IPInfoPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                  <p className="text-muted-foreground text-center py-4">
                     {t("noData")}
                   </p>
                 )}
