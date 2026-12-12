@@ -131,19 +131,19 @@ describe("Home Page", () => {
   });
 
   it("renders all pin toggle buttons", () => {
-    const pinButtons = screen.getAllByRole("button");
+    const pinButtons = screen.getAllByLabelText("Pin");
     expect(pinButtons).toHaveLength(TOOLS.length);
   });
 
   it("renders 8 category sections", () => {
-    expect(screen.getByText("Random Generation")).toBeInTheDocument();
-    expect(screen.getByText("Encoding & Decoding")).toBeInTheDocument();
-    expect(screen.getByText("Conversion & Calculation")).toBeInTheDocument();
-    expect(screen.getByText("Data Editors")).toBeInTheDocument();
-    expect(screen.getByText("Developer Tools")).toBeInTheDocument();
-    expect(screen.getByText("Task Management")).toBeInTheDocument();
-    expect(screen.getByText("Network")).toBeInTheDocument();
-    expect(screen.getByText("References")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Random Generation" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Encoding & Decoding" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Conversion & Calculation" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Data Editors" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Developer Tools" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Task Management" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Network" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "References" })).toBeInTheDocument();
   });
 });
 
@@ -198,6 +198,68 @@ describe("Home Page - Recent Section", () => {
 
     render(<Home />);
     expect(screen.queryByText("Recently Used")).not.toBeInTheDocument();
+  });
+});
+
+describe("Home Page - Search and Filter", () => {
+  beforeEach(() => {
+    localStorageMock.clear();
+    localStorageMock.getItem.mockClear();
+    localStorageMock.getItem.mockReturnValue(null);
+    localStorageMock.setItem.mockClear();
+  });
+
+  it("検索語に一致するツールだけを表示する", () => {
+    render(<Home />);
+    fireEvent.change(screen.getByLabelText("Search tools"), {
+      target: { value: "jwt" },
+    });
+
+    expect(screen.getByText("JWT Decoder")).toBeInTheDocument();
+    expect(screen.queryByText("Password Generator")).not.toBeInTheDocument();
+  });
+
+  it("一致するツールがないときはメッセージを表示する", () => {
+    render(<Home />);
+    fireEvent.change(screen.getByLabelText("Search tools"), {
+      target: { value: "zzzz" },
+    });
+
+    expect(screen.getByText(/No tools match/)).toBeInTheDocument();
+  });
+
+  it("カテゴリを選ぶとそのカテゴリのツールだけを表示する", () => {
+    render(<Home />);
+    fireEvent.click(screen.getByRole("button", { name: "Network" }));
+
+    expect(screen.getByText("Show Global IP")).toBeInTheDocument();
+    expect(screen.queryByText("JWT Decoder")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Network" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+  });
+
+  it("「All」で絞り込みを解除する", () => {
+    render(<Home />);
+    fireEvent.click(screen.getByRole("button", { name: "Network" }));
+    fireEvent.click(screen.getByRole("button", { name: "All" }));
+
+    expect(screen.getByText("JWT Decoder")).toBeInTheDocument();
+    expect(screen.getByText("Show Global IP")).toBeInTheDocument();
+  });
+
+  it("検索・絞り込み中はピン留めセクションを隠す", () => {
+    localStorageMock.getItem.mockImplementation((key: string) =>
+      key === "necobox-pinned-tools" ? JSON.stringify(["random"]) : null
+    );
+    render(<Home />);
+    expect(screen.getByText("Pinned")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Search tools"), {
+      target: { value: "jwt" },
+    });
+    expect(screen.queryByText("Pinned")).not.toBeInTheDocument();
   });
 });
 

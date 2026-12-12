@@ -65,7 +65,13 @@
     "sectionPinned": "Pinned",
     "sectionRecent": "Recently Used",
     "pinTool": "Pin",
-    "unpinTool": "Unpin"
+    "unpinTool": "Unpin",
+    "heroTitle": "Find a tool",
+    "searchLabel": "Search tools",
+    "searchPlaceholder": "JWT, timestamp, UUID…",
+    "filterLabel": "Filter by category",
+    "filterAll": "All",
+    "noResults": "No tools match “{query}”."
   },
   "passwordGenerator": {
     "title": "Password Generator",
