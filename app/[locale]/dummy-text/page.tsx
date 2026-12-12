@@ -78,8 +78,8 @@ export default function DummyTextPage() {
       <div className="w-full max-w-4xl">
         <Breadcrumbs items={[{ label: t('breadcrumb') }]} />
         <div className="mt-6">
-          <div className="bg-white dark:bg-black rounded-lg p-6 border">
-            <h1 className="text-3xl font-semibold mb-6">
+          <div>
+            <h1 className="text-2xl font-bold mb-6">
               {t('title')}
             </h1>
 
@@ -238,7 +238,7 @@ export default function DummyTextPage() {
 
           {/* Generated Texts */}
           {generatedTexts.length > 0 && (
-            <div className="mt-6 bg-white dark:bg-black rounded-lg p-6 border">
+            <div className="mt-6">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-semibold">{t('generatedTexts')}</h2>
                 <Button

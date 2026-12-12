@@ -164,10 +164,10 @@ export default function IPInfoPage() {
     <div className="flex h-full items-start justify-center py-4 px-4">
       <div className="w-full max-w-6xl">
         <Breadcrumbs items={[{ label: t("breadcrumb") }]} />
-        <div className="mt-6 space-y-6 bg-white dark:bg-black rounded-lg p-6 border">
-          <div className="text-center">
-            <h1 className="text-3xl font-semibold">{t("title")}</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+        <div className="mt-6 space-y-6">
+          <div>
+            <h1 className="text-2xl font-bold">{t("title")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               {t("description")}
             </p>
           </div>

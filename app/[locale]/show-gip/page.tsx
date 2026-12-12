@@ -34,15 +34,15 @@ export default function ShowGipPage() {
       <div className="w-full max-w-4xl">
         <Breadcrumbs items={[{ label: t('breadcrumb') }]} />
         <div className="mt-6">
-          <div className="text-center bg-white dark:bg-black rounded-lg p-6 border">
-            <h1 className="text-3xl font-semibold mb-4">{t('title')}</h1>
+          <div>
+            <h1 className="text-2xl font-bold mb-4">{t('title')}</h1>
             {error ? (
               <p className="text-red-600 dark:text-red-400">{error}</p>
             ) : (
               <div className="space-y-4">
                 <div>
                   <p className="text-gray-600 dark:text-gray-400 mb-2">{t('yourIpAddress')}</p>
-                  <div className="flex items-center justify-center gap-3">
+                  <div className="flex items-center gap-3">
                     <p className="text-2xl font-mono font-semibold">{ip}</p>
                     <CopyButton text={ip} />
                   </div>
