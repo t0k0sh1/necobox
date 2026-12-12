@@ -20,7 +20,12 @@
     "loading": "読み込み中...",
     "error": "エラー",
     "toolMenu": "ツール一覧",
-    "toolMenuDescription": "他のツールに移動"
+    "toolMenuDescription": "他のツールに移動",
+    "searchTools": "ツールを検索",
+    "commandPaletteTitle": "ツール検索",
+    "commandPaletteDescription": "ツール名を入力して Enter で開きます。",
+    "commandPalettePlaceholder": "ツール名を入力…",
+    "commandPaletteNoResults": "一致するツールはありません"
   },
   "home": {
     "passwordGenerator": "パスワード生成",

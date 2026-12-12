@@ -20,7 +20,12 @@
     "loading": "Loading...",
     "error": "Error",
     "toolMenu": "Tools",
-    "toolMenuDescription": "Navigate to other tools"
+    "toolMenuDescription": "Navigate to other tools",
+    "searchTools": "Search tools",
+    "commandPaletteTitle": "Tool search",
+    "commandPaletteDescription": "Type a tool name and press Enter to open it.",
+    "commandPalettePlaceholder": "Type a tool name…",
+    "commandPaletteNoResults": "No matching tools"
   },
   "home": {
     "passwordGenerator": "Password Generator",

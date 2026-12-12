@@ -2,6 +2,7 @@
 
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
+import { CommandPalette } from "@/components/CommandPalette";
 import { ModeToggle } from "./mode-toggle";
 import { LanguageToggle } from "./language-toggle";
 import { ToolNavigationMenu } from "./tool-navigation-menu";
@@ -24,6 +25,7 @@ export function Header() {
           </Link>
         </div>
         <div className="flex items-center gap-2">
+          <CommandPalette />
           <LanguageToggle />
           <ModeToggle />
         </div>
