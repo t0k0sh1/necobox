@@ -267,10 +267,10 @@ export default function DummyTextPage() {
               <div className="space-y-6">
                 {generatedTexts.map((text, index) => (
                   <div key={index} className="relative pt-4">
-                    <span className="absolute top-0 right-2 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap bg-white dark:bg-black px-1">
+                    <span className="absolute top-0 right-2 text-xs text-muted-foreground whitespace-nowrap bg-background px-1">
                       {countLength(text, "character")} {tCommon('chars')}
                     </span>
-                    <div className="flex gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-md border">
+                    <div className="flex gap-2 p-3 bg-card rounded-md border">
                       <p className="font-mono text-sm break-all flex-1">
                         {text}
                       </p>

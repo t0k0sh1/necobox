@@ -159,7 +159,7 @@ export default function RandomIntegerPage() {
                   value={minInput}
                   onChange={(e) => setMinInput(e.target.value)}
                   onBlur={handleMinBlur}
-                  className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+                  className="w-full px-3 py-2 border rounded-md bg-card border-input outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 />
               </div>
               <div>
@@ -171,7 +171,7 @@ export default function RandomIntegerPage() {
                   value={maxInput}
                   onChange={(e) => setMaxInput(e.target.value)}
                   onBlur={handleMaxBlur}
-                  className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+                  className="w-full px-3 py-2 border rounded-md bg-card border-input outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function RandomIntegerPage() {
                 onBlur={handleCountBlur}
                 min="1"
                 max="100"
-                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+                className="w-full px-3 py-2 border rounded-md bg-card border-input outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
             </div>
 
@@ -233,9 +233,9 @@ export default function RandomIntegerPage() {
                 value={seedInput}
                 onChange={(e) => setSeedInput(e.target.value)}
                 onBlur={handleSeedBlur}
-                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+                className="w-full px-3 py-2 border rounded-md bg-card border-input outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {t('seedDescription')}
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function RandomIntegerPage() {
                 {results.map((value, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-md border gap-2"
+                    className="flex items-center justify-between p-3 bg-card rounded-md border gap-2"
                   >
                     <span className={`font-mono ${getValueFontSize(value)} break-all`}>{value}</span>
                     <Button

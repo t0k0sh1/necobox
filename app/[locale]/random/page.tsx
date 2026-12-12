@@ -283,7 +283,7 @@ export default function RandomPasswordPage() {
             {/* 生成タブ */}
             <TabsContent value="generate" className="space-y-6">
               {/* 生成パスワード表示 */}
-              <div className="bg-gray-50 dark:bg-gray-900 rounded-md border overflow-hidden">
+              <div className="bg-card rounded-md border overflow-hidden">
                 <div className="p-4 min-h-[60px] flex items-center">
                   {generatedPassword ? (
                     <div className="flex items-center gap-3 w-full">
@@ -301,7 +301,7 @@ export default function RandomPasswordPage() {
                       </Button>
                     </div>
                   ) : (
-                    <span className="text-gray-400 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("generatedPasswordPlaceholder")}
                     </span>
                   )}
@@ -334,7 +334,7 @@ export default function RandomPasswordPage() {
                   max={128}
                   step={1}
                 />
-                <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex justify-between text-sm text-muted-foreground">
                   <span>1</span>
                   <span>128</span>
                 </div>
@@ -397,8 +397,8 @@ export default function RandomPasswordPage() {
                   />
                   <span>{t("includeUnicode")}</span>
                   <div className="relative group">
-                    <Info className="w-4 h-4 text-gray-400 cursor-help" />
-                    <div className="absolute left-0 top-6 w-80 p-3 bg-gray-900 text-white text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
+                    <Info className="w-4 h-4 text-muted-foreground cursor-help" />
+                    <div className="absolute left-0 top-6 w-80 p-3 bg-foreground text-background text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
                       {t("includeUnicodeTooltip")}
                     </div>
                   </div>
@@ -465,8 +465,8 @@ export default function RandomPasswordPage() {
                   />
                   <span>{t("excludeSimilar")}</span>
                   <div className="relative group">
-                    <Info className="w-4 h-4 text-gray-400 cursor-help" />
-                    <div className="absolute left-0 top-6 w-80 p-3 bg-gray-900 text-white text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
+                    <Info className="w-4 h-4 text-muted-foreground cursor-help" />
+                    <div className="absolute left-0 top-6 w-80 p-3 bg-foreground text-background text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
                       <div className="font-semibold mb-2">
                         {t("excludeSimilarTooltip.title")}
                       </div>
@@ -497,8 +497,8 @@ export default function RandomPasswordPage() {
                     {t("noRepeat")}
                   </span>
                   <div className="relative group">
-                    <Info className="w-4 h-4 text-gray-400 cursor-help" />
-                    <div className="absolute left-0 top-6 w-96 p-3 bg-gray-900 text-white text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
+                    <Info className="w-4 h-4 text-muted-foreground cursor-help" />
+                    <div className="absolute left-0 top-6 w-96 p-3 bg-foreground text-background text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
                       <div className="font-semibold mb-2">
                         {t("noRepeatTooltip.title")}
                       </div>
@@ -521,19 +521,19 @@ export default function RandomPasswordPage() {
 
             {/* チェッカータブ */}
             <TabsContent value="check" className="space-y-6">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 {t("checker.description")}
               </p>
 
               {/* パスワード入力 */}
-              <div className="bg-gray-50 dark:bg-gray-900 rounded-md border overflow-hidden">
+              <div className="bg-card rounded-md border overflow-hidden">
                 <div className="p-4 flex items-center gap-2">
                   <input
                     type={showCheckPassword ? "text" : "password"}
                     value={checkPassword}
                     onChange={(e) => setCheckPassword(e.target.value)}
                     placeholder={t("checker.placeholder")}
-                    className="w-full bg-transparent font-mono text-lg outline-none placeholder:text-gray-400"
+                    className="w-full bg-transparent font-mono text-lg outline-none placeholder:text-muted-foreground"
                     autoComplete="off"
                     spellCheck={false}
                   />

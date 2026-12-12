@@ -15,7 +15,7 @@ export function GeneratedResultCard({
   const textValue = value.toString();
 
   return (
-    <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-md border gap-2">
+    <div className="flex items-center justify-between p-3 bg-card rounded-md border gap-2">
       <span className={`font-mono ${fontSize} break-all`}>{textValue}</span>
       <CopyButton text={textValue} className="flex-shrink-0" />
     </div>
