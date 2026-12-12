@@ -153,9 +153,9 @@ export default function JWTDecoderPage() {
     <div className="flex h-full items-start justify-center py-4 px-4">
       <div className="w-full max-w-4xl">
         <Breadcrumbs items={[{ label: t("breadcrumb") }]} />
-        <div className="space-y-6 bg-card rounded-2xl p-6 shadow-card dark:border mt-6">
-          <div className="text-center">
-            <h1 className="text-3xl font-semibold">{t("title")}</h1>
+        <div className="space-y-6 mt-6">
+          <div>
+            <h1 className="text-2xl font-bold">{t("title")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {t("description")}
             </p>
