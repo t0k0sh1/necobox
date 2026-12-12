@@ -119,7 +119,7 @@ export function AttendanceRow({
       <td className="px-0.5 py-0.5 text-center">
         <input
           type="time"
-          className="h-5 w-[4.5rem] text-xs border rounded px-0.5 bg-background"
+          className="h-5 w-[4.5rem] text-xs border rounded px-0.5 bg-card"
           value={day.startTime ?? ""}
           onChange={(e) =>
             onUpdate(day.date, "startTime", e.target.value === "" ? null : e.target.value)
@@ -130,7 +130,7 @@ export function AttendanceRow({
       <td className="px-0.5 py-0.5 text-center">
         <input
           type="time"
-          className="h-5 w-[4.5rem] text-xs border rounded px-0.5 bg-background"
+          className="h-5 w-[4.5rem] text-xs border rounded px-0.5 bg-card"
           value={day.endTime ?? ""}
           onChange={(e) =>
             onUpdate(day.date, "endTime", e.target.value === "" ? null : e.target.value)
@@ -141,7 +141,7 @@ export function AttendanceRow({
       <td className="px-0.5 py-0.5 text-center">
         <input
           type="number"
-          className="h-5 w-11 text-xs border rounded px-0.5 bg-background text-center"
+          className="h-5 w-11 text-xs border rounded px-0.5 bg-card text-center"
           min={0}
           step={15}
           value={day.breakMinutes}
@@ -171,7 +171,7 @@ export function AttendanceRow({
           <input
             type="text"
             list="task-suggestions"
-            className="h-5 w-56 text-xs border rounded px-1 bg-background"
+            className="h-5 w-56 text-xs border rounded px-1 bg-card"
             placeholder={t("taskPlaceholder")}
             value={day.tasks[i] ?? ""}
             onChange={(e) => handleTaskChange(i, e.target.value)}

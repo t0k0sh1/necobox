@@ -70,7 +70,7 @@ export function MonthSettingsDialog({
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="col-span-3 h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
+              className="col-span-3 h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-sm"
             />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
@@ -82,7 +82,7 @@ export function MonthSettingsDialog({
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="col-span-3 h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
+              className="col-span-3 h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-sm"
             />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
@@ -96,7 +96,7 @@ export function MonthSettingsDialog({
               step={15}
               value={breakMinutes}
               onChange={(e) => setBreakMinutes(Number(e.target.value))}
-              className="col-span-3 h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
+              className="col-span-3 h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-sm"
             />
           </div>
         </div>
