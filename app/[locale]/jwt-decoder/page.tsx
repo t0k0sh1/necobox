@@ -153,10 +153,10 @@ export default function JWTDecoderPage() {
     <div className="flex h-full items-start justify-center py-4 px-4">
       <div className="w-full max-w-4xl">
         <Breadcrumbs items={[{ label: t("breadcrumb") }]} />
-        <div className="space-y-6 bg-white dark:bg-black rounded-lg p-6 border mt-6">
-          <div className="text-center">
-            <h1 className="text-3xl font-semibold">{t("title")}</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+        <div className="space-y-6 mt-6">
+          <div>
+            <h1 className="text-2xl font-bold">{t("title")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               {t("description")}
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function JWTDecoderPage() {
                 value={jwtInput}
                 onChange={(e) => setJwtInput(e.target.value)}
                 placeholder={t("jwtTokenPlaceholder")}
-                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700 font-mono text-sm min-h-24 resize-y"
+                className="w-full px-3 py-2 border border-input rounded-md bg-card font-mono text-sm min-h-24 resize-y outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
             </div>
 
@@ -187,8 +187,8 @@ export default function JWTDecoderPage() {
 
           {/* Error Message */}
           {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-md">
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="p-4 bg-destructive/10 rounded-md">
+              <p className="text-sm text-destructive">{error}</p>
             </div>
           )}
 
@@ -243,7 +243,7 @@ export default function JWTDecoderPage() {
                     )}
                   </Button>
                 </div>
-                <pre className="p-4 bg-gray-50 dark:bg-gray-900 rounded-md border overflow-x-auto">
+                <pre className="p-4 bg-muted rounded-md border overflow-x-auto">
                   <code className="text-sm">
                     {JSON.stringify(decodedData.header, null, 2)}
                   </code>
@@ -274,7 +274,7 @@ export default function JWTDecoderPage() {
                     )}
                   </Button>
                 </div>
-                <pre className="p-4 bg-gray-50 dark:bg-gray-900 rounded-md border overflow-x-auto">
+                <pre className="p-4 bg-muted rounded-md border overflow-x-auto">
                   <code className="text-sm">
                     {JSON.stringify(decodedData.payload, null, 2)}
                   </code>
@@ -302,7 +302,7 @@ export default function JWTDecoderPage() {
                     )}
                   </Button>
                 </div>
-                <pre className="p-4 bg-gray-50 dark:bg-gray-900 rounded-md border overflow-x-auto">
+                <pre className="p-4 bg-muted rounded-md border overflow-x-auto">
                   <code className="text-sm break-all">
                     {decodedData.signature}
                   </code>
