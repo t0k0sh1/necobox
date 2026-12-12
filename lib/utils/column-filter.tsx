@@ -329,7 +329,7 @@ export function highlightColumnsWithSearch(
       result.push(
         <span
           key={`sep-${i}`}
-          className={separatorIsGray ? "text-gray-400" : ""}
+          className={separatorIsGray ? "text-muted-foreground" : ""}
         >
           {separatorText}
         </span>
@@ -354,7 +354,7 @@ export function highlightColumnsWithSearch(
     } else {
       // 非対象列はグレー表示
       result.push(
-        <span key={`col-${i}`} className="text-gray-400">
+        <span key={`col-${i}`} className="text-muted-foreground">
           {span.text}
         </span>
       );
@@ -367,7 +367,7 @@ export function highlightColumnsWithSearch(
   if (lastEnd < line.length) {
     const trailingText = line.slice(lastEnd);
     result.push(
-      <span key="trailing" className="text-gray-400">
+      <span key="trailing" className="text-muted-foreground">
         {trailingText}
       </span>
     );

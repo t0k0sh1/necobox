@@ -58,8 +58,8 @@ const CATEGORY_COLORS: Record<
   },
   non_standard: {
     badge:
-      "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300",
-    bg: "border-gray-200 dark:border-gray-700",
+      "bg-muted text-foreground",
+    bg: "border-border",
   },
 };
 
@@ -154,7 +154,7 @@ export function HttpStatusCheatsheet() {
     <div className="space-y-4">
       {/* 検索バー */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           type="text"
           placeholder={t("httpStatus.searchPlaceholder")}
@@ -166,7 +166,7 @@ export function HttpStatusCheatsheet() {
 
       {/* 検索結果なし */}
       {!hasResults && (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-muted-foreground">
           {t("httpStatus.noResults")}
         </div>
       )}
@@ -189,7 +189,7 @@ export function HttpStatusCheatsheet() {
               onClick={() => toggleCategory(category)}
               aria-expanded={!isCollapsed}
               aria-label={`${t(`httpStatus.categories.${category}` as Parameters<typeof t>[0])} ${isCollapsed ? "expand" : "collapse"}`}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors"
+              className="w-full flex items-center justify-between px-4 py-3 bg-muted/50 hover:bg-muted transition-colors"
             >
               <div className="flex items-center gap-2">
                 {isCollapsed ? (
@@ -204,18 +204,18 @@ export function HttpStatusCheatsheet() {
                   {t(`httpStatus.categories.${category}` as Parameters<typeof t>[0])}
                 </span>
               </div>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-muted-foreground">
                 {codes.length}
               </span>
             </button>
 
             {/* ステータスコード一覧 */}
             {!isCollapsed && (
-              <div className="divide-y divide-gray-100 dark:divide-gray-800">
+              <div className="divide-y divide-border">
                 {codes.map((code) => (
                   <div
                     key={code.code}
-                    className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-900/30 transition-colors group"
+                    className="flex items-center gap-3 px-4 py-2.5 hover:bg-accent/50 transition-colors group"
                   >
                     {/* コード番号（クリックで詳細） */}
                     <button
@@ -231,11 +231,11 @@ export function HttpStatusCheatsheet() {
                         {code.nameEn}
                       </span>
                       {locale === "ja" && (
-                        <span className="text-xs text-gray-500 dark:text-gray-400 truncate hidden sm:inline">
+                        <span className="text-xs text-muted-foreground truncate hidden sm:inline">
                           {code.nameJa}
                         </span>
                       )}
-                      <span className="text-xs text-gray-400 dark:text-gray-500 truncate hidden md:inline flex-1">
+                      <span className="text-xs text-muted-foreground truncate hidden md:inline flex-1">
                         {getDescription(code)}
                       </span>
                     </button>
@@ -301,7 +301,7 @@ export function HttpStatusCheatsheet() {
                 <h4 className="text-sm font-medium mb-1">
                   {t("httpStatus.description")}
                 </h4>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-muted-foreground">
                   {getDescription(selectedCode)}
                 </p>
               </div>
@@ -312,7 +312,7 @@ export function HttpStatusCheatsheet() {
                   <h4 className="text-sm font-medium mb-1">
                     {t("httpStatus.usageExample")}
                   </h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 rounded p-3">
+                  <p className="text-sm text-muted-foreground bg-card rounded p-3">
                     {getUsageExample(selectedCode)}
                   </p>
                 </div>
@@ -335,7 +335,7 @@ export function HttpStatusCheatsheet() {
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                    <span className="text-sm text-muted-foreground">
                       {selectedCode.rfc}
                     </span>
                   )}

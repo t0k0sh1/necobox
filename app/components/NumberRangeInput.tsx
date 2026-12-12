@@ -31,7 +31,7 @@ export function NumberRangeInput({
           value={minValue}
           onChange={(e) => onMinChange(e.target.value)}
           onBlur={onMinBlur}
-          className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+          className="w-full px-3 py-2 border rounded-md bg-card border-input"
         />
       </div>
       <div>
@@ -42,7 +42,7 @@ export function NumberRangeInput({
           value={maxValue}
           onChange={(e) => onMaxChange(e.target.value)}
           onBlur={onMaxBlur}
-          className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-900 dark:border-gray-700"
+          className="w-full px-3 py-2 border rounded-md bg-card border-input"
         />
       </div>
     </div>

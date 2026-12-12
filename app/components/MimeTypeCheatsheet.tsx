@@ -45,8 +45,8 @@ const CATEGORY_COLORS: Record<
   },
   multipart: {
     badge:
-      "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300",
-    bg: "border-gray-200 dark:border-gray-700",
+      "bg-muted text-foreground",
+    bg: "border-border",
   },
 };
 
@@ -67,7 +67,7 @@ const config: CheatsheetConfig<MimeCategory, MimeType> = {
   getCopyText: (m) => m.mimeType,
   renderItemContent: (m, locale) => (
     <>
-      <code className="text-sm font-mono font-bold text-gray-900 dark:text-gray-100 shrink-0">
+      <code className="text-sm font-mono font-bold text-foreground shrink-0">
         {m.mimeType}
       </code>
       {/* 拡張子バッジ */}
@@ -75,16 +75,16 @@ const config: CheatsheetConfig<MimeCategory, MimeType> = {
         {m.extensions.map((ext) => (
           <span
             key={ext}
-            className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+            className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-muted text-foreground"
           >
             {ext}
           </span>
         ))}
       </div>
-      <span className="text-sm text-gray-600 dark:text-gray-400 truncate">
+      <span className="text-sm text-muted-foreground truncate">
         {locale === "ja" ? m.nameJa : m.nameEn}
       </span>
-      <span className="text-xs text-gray-400 dark:text-gray-500 truncate hidden md:inline flex-1">
+      <span className="text-xs text-muted-foreground truncate hidden md:inline flex-1">
         {locale === "ja" ? m.descriptionJa : m.descriptionEn}
       </span>
     </>
@@ -94,17 +94,17 @@ const config: CheatsheetConfig<MimeCategory, MimeType> = {
     return (
       <>
         {/* 説明 */}
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground">
           {locale === "ja" ? m.descriptionJa : m.descriptionEn}
         </p>
 
         {/* 拡張子 */}
         {m.extensions.length > 0 && (
           <div className="text-xs">
-            <span className="font-medium text-gray-500 dark:text-gray-400">
+            <span className="font-medium text-muted-foreground">
               {t("extensions")}:{" "}
             </span>
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-foreground">
               {m.extensions.join(", ")}
             </span>
           </div>
@@ -113,10 +113,10 @@ const config: CheatsheetConfig<MimeCategory, MimeType> = {
         {/* 一般的な用途 */}
         {commonUsage && (
           <div className="text-xs">
-            <span className="font-medium text-gray-500 dark:text-gray-400">
+            <span className="font-medium text-muted-foreground">
               {t("commonUsage")}:{" "}
             </span>
-            <span className="text-gray-700 dark:text-gray-300">
+            <span className="text-foreground">
               {commonUsage}
             </span>
           </div>

@@ -71,13 +71,13 @@ const config: CheatsheetConfig<DockerCommandCategory, DockerCommand> = {
   getCopyText: (cmd) => cmd.command,
   renderItemContent: (cmd, locale) => (
     <>
-      <code className="text-sm font-mono font-bold text-gray-900 dark:text-gray-100 shrink-0">
+      <code className="text-sm font-mono font-bold text-foreground shrink-0">
         {cmd.command}
       </code>
-      <span className="text-sm text-gray-600 dark:text-gray-400 truncate">
+      <span className="text-sm text-muted-foreground truncate">
         {locale === "ja" ? cmd.nameJa : cmd.nameEn}
       </span>
-      <span className="text-xs text-gray-400 dark:text-gray-500 truncate hidden md:inline flex-1">
+      <span className="text-xs text-muted-foreground truncate hidden md:inline flex-1">
         {locale === "ja" ? cmd.descriptionJa : cmd.descriptionEn}
       </span>
     </>
@@ -85,7 +85,7 @@ const config: CheatsheetConfig<DockerCommandCategory, DockerCommand> = {
   renderItemDetail: (cmd, locale, t) =>
     cmd.options.length > 0 ? (
       <div className="space-y-1">
-        <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">
+        <div className="text-xs font-medium text-muted-foreground mb-2">
           {t("options")} ({cmd.options.length})
         </div>
         {cmd.options.map((opt) => (
@@ -96,7 +96,7 @@ const config: CheatsheetConfig<DockerCommandCategory, DockerCommand> = {
             <code className="text-xs font-mono text-blue-600 dark:text-blue-400 shrink-0 min-w-0 break-all">
               {opt.flag}
             </code>
-            <span className="text-xs text-gray-600 dark:text-gray-400">
+            <span className="text-xs text-muted-foreground">
               {locale === "ja" ? opt.descriptionJa : opt.descriptionEn}
             </span>
           </div>

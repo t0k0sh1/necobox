@@ -21,7 +21,7 @@ export function DecodedSection({
         <h3 className="text-md font-medium">{title}</h3>
         <CopyButton text={content} onCopy={onCopy} />
       </div>
-      <pre className="p-4 bg-gray-50 dark:bg-gray-900 rounded-md border overflow-x-auto">
+      <pre className="p-4 bg-card rounded-md border overflow-x-auto">
         <code className={`text-sm ${codeStyle ? "" : "break-all"}`}>
           {content}
         </code>

@@ -283,7 +283,7 @@ export function MatrixGrid({
                 setEditingQuadrant(null);
               }
             }}
-            className="text-lg text-center bg-white dark:bg-gray-800 border rounded px-2 w-full max-w-[180px] outline-none focus:ring-1 focus:ring-primary"
+            className="text-lg text-center bg-card border rounded px-2 w-full max-w-[180px] outline-none focus:ring-1 focus:ring-primary"
             autoFocus
           />
         ) : (
@@ -324,7 +324,7 @@ export function MatrixGrid({
                     setEditingAxis(null);
                   }
                 }}
-                className="text-xl text-center bg-white dark:bg-gray-800 border rounded px-1 w-full outline-none focus:ring-1 focus:ring-primary"
+                className="text-xl text-center bg-card border rounded px-1 w-full outline-none focus:ring-1 focus:ring-primary"
                 style={{ writingMode: "vertical-rl" }}
                 autoFocus
               />
@@ -344,7 +344,7 @@ export function MatrixGrid({
             {/* グリッドエリア */}
             <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
               <div
-                className="relative bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800"
+                className="relative bg-background border border-border"
                 style={{
                   width: gridWidth,
                   height: gridHeight,
@@ -359,12 +359,12 @@ export function MatrixGrid({
                 {/* 象限背景色 */}
                 <div className="absolute bg-green-500/10 dark:bg-green-500/10" style={{ left: 0, top: 0, width: halfW, height: halfH }} />
                 <div className="absolute bg-red-500/10 dark:bg-red-500/10" style={{ left: halfW, top: 0, width: halfW, height: halfH }} />
-                <div className="absolute bg-gray-500/10 dark:bg-gray-500/10" style={{ left: 0, top: halfH, width: halfW, height: halfH }} />
+                <div className="absolute bg-muted-foreground/10" style={{ left: 0, top: halfH, width: halfW, height: halfH }} />
                 <div className="absolute bg-blue-500/10 dark:bg-blue-500/10" style={{ left: halfW, top: halfH, width: halfW, height: halfH }} />
 
                 {/* 中央の十字線 */}
                 <div
-                  className="absolute bg-gray-400 dark:bg-gray-500"
+                  className="absolute bg-muted-foreground/60"
                   style={{
                     left: halfW - 1,
                     top: 0,
@@ -373,7 +373,7 @@ export function MatrixGrid({
                   }}
                 />
                 <div
-                  className="absolute bg-gray-400 dark:bg-gray-500"
+                  className="absolute bg-muted-foreground/60"
                   style={{
                     left: 0,
                     top: halfH - 1,
@@ -449,7 +449,7 @@ export function MatrixGrid({
                       setEditingAxis(null);
                     }
                   }}
-                  className="text-xl text-center bg-white dark:bg-gray-800 border rounded px-2 max-w-[200px] outline-none focus:ring-1 focus:ring-primary"
+                  className="text-xl text-center bg-card border rounded px-2 max-w-[200px] outline-none focus:ring-1 focus:ring-primary"
                   autoFocus
                 />
               ) : (

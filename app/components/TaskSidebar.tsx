@@ -80,7 +80,7 @@ function SortableTaskItem({ task, existingCategories, onUpdate, onDelete }: Sort
     <div
       ref={setNodeRef}
       style={style}
-      className="group relative flex items-start gap-1.5 p-2 rounded-md border bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer select-none"
+      className="group relative flex items-start gap-1.5 p-2 rounded-md border bg-card hover:bg-accent cursor-pointer select-none"
       aria-label={task.title}
       aria-describedby={task.description ? `sidebar-task-desc-${task.id}` : undefined}
     >

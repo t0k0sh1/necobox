@@ -41,7 +41,7 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
     <div className="space-y-4">
       {/* 検索バー */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           type="text"
           placeholder={t(
@@ -55,7 +55,7 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
 
       {/* 検索結果なし */}
       {!hasResults && (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-muted-foreground">
           {t(`${prefix}.noResults` as Parameters<typeof t>[0])}
         </div>
       )}
@@ -80,7 +80,7 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
               aria-label={t(
                 `${prefix}.categories.${category}` as Parameters<typeof t>[0]
               )}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-900/50 hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors"
+              className="w-full flex items-center justify-between px-4 py-3 bg-muted/50 hover:bg-muted transition-colors"
             >
               <div className="flex items-center gap-2">
                 {isCollapsed ? (
@@ -98,14 +98,14 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
                   )}
                 </span>
               </div>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-muted-foreground">
                 {items.length}
               </span>
             </button>
 
             {/* アイテム一覧 */}
             {!isCollapsed && (
-              <div className="divide-y divide-gray-100 dark:divide-gray-800">
+              <div className="divide-y divide-border">
                 {items.map((item) => {
                   const itemKey = config.getItemKey(item);
                   const isExpanded = expandedItems.has(itemKey);
@@ -114,7 +114,7 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
                   return (
                     <div key={itemKey}>
                       {/* アイテム行 */}
-                      <div className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-900/30 transition-colors group">
+                      <div className="flex items-center gap-3 px-4 py-2.5 hover:bg-accent/50 transition-colors group">
                         <button
                           onClick={() => toggleItem(itemKey)}
                           aria-expanded={isExpanded}
@@ -122,9 +122,9 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
                           className="flex items-center gap-3 flex-1 text-left min-w-0"
                         >
                           {isExpanded ? (
-                            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-gray-400" />
+                            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
                           ) : (
-                            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-400" />
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
                           )}
                           {config.renderItemContent(item, locale)}
                         </button>
@@ -158,7 +158,7 @@ export function CheatsheetTemplate<TCategory extends string, TItem>({
 
                       {/* 詳細（アコーディオン） */}
                       {isExpanded && config.renderItemDetail && (
-                        <div className="px-4 pb-3 pt-1 bg-gray-50/50 dark:bg-gray-900/20">
+                        <div className="px-4 pb-3 pt-1 bg-muted/30">
                           <div className="ml-6 space-y-2">
                             {config.renderItemDetail(
                               item,
