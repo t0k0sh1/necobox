@@ -65,7 +65,13 @@
     "sectionPinned": "ピン留め",
     "sectionRecent": "最近使ったツール",
     "pinTool": "ピン留めする",
-    "unpinTool": "ピン留め解除"
+    "unpinTool": "ピン留め解除",
+    "heroTitle": "使いたいツールを探す",
+    "searchLabel": "ツールを検索",
+    "searchPlaceholder": "JWT、タイムスタンプ、UUID…",
+    "filterLabel": "カテゴリで絞り込み",
+    "filterAll": "すべて",
+    "noResults": "「{query}」に一致するツールはありません。"
   },
   "passwordGenerator": {
     "title": "パスワード生成",

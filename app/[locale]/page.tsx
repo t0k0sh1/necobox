@@ -53,6 +53,8 @@ import {
   Workflow,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Input } from "@/components/ui/input";
+import { matchesToolQuery } from "@/lib/utils/tool-search";
 import { useCallback, useRef, useState } from "react";
 
 // アイコン名からコンポーネントへのマッピング
@@ -396,9 +398,102 @@ function RecentSection({ toolIds, t, onRecordUsage }: RecentSectionProps) {
   );
 }
 
+type CategoryFilter = ToolCategory | "all";
+
+interface SearchHeroProps {
+  query: string;
+  onQueryChange: (query: string) => void;
+  category: CategoryFilter;
+  onCategoryChange: (category: CategoryFilter) => void;
+  t: ReturnType<typeof useTranslations<"home">>;
+}
+
+function SearchHero({
+  query,
+  onQueryChange,
+  category,
+  onCategoryChange,
+  t,
+}: SearchHeroProps) {
+  const filters: { id: CategoryFilter; label: string }[] = [
+    { id: "all", label: t("filterAll" as Parameters<typeof t>[0]) },
+    ...CATEGORY_ORDER.map((c) => ({
+      id: c,
+      label: t(TOOL_CATEGORIES[c].i18nKey as Parameters<typeof t>[0]),
+    })),
+  ];
+
+  return (
+    <section className="flex flex-col items-center gap-6 pt-4 text-center">
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+        {t("heroTitle" as Parameters<typeof t>[0])}
+      </h1>
+      <div className="relative w-full max-w-xl">
+        <label htmlFor="tool-search" className="sr-only">
+          {t("searchLabel" as Parameters<typeof t>[0])}
+        </label>
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+        />
+        <Input
+          id="tool-search"
+          type="search"
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder={t("searchPlaceholder" as Parameters<typeof t>[0])}
+          className="h-14 rounded-2xl border-transparent pl-13 pr-5 text-base md:text-base shadow-card dark:border-border"
+        />
+      </div>
+      <div
+        role="group"
+        aria-label={t("filterLabel" as Parameters<typeof t>[0])}
+        className="flex flex-wrap justify-center gap-2"
+      >
+        {filters.map((f) => {
+          const active = f.id === category;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onCategoryChange(f.id)}
+              className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
+                active
+                  ? "bg-foreground text-background"
+                  : "bg-secondary text-secondary-foreground hover:bg-card hover:shadow-card"
+              }`}
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const t = useTranslations("home");
   const toolsByCategory = getToolsByCategory();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CategoryFilter>("all");
+  const isFiltering = query.trim() !== "" || category !== "all";
+
+  // カテゴリと検索語で絞り込んだツール
+  const visibleCategories = CATEGORY_ORDER.filter(
+    (c) => category === "all" || c === category
+  ).map((c) => ({
+    category: c,
+    tools: toolsByCategory[c].filter((tool) =>
+      matchesToolQuery(
+        tool,
+        t(tool.i18nKey as Parameters<typeof t>[0]),
+        query
+      )
+    ),
+  }));
+  const hasResults = visibleCategories.some((c) => c.tools.length > 0);
   const {
     pinnedToolIds,
     isPinned,
@@ -415,8 +510,16 @@ export default function Home() {
   return (
     <div className="flex flex-1 items-start justify-center py-8 px-4">
       <div className="w-full max-w-6xl space-y-10">
-        {/* ピン留め・最近使ったツール（コンパクトチップ） */}
-        {pinsInitialized && (
+        <SearchHero
+          query={query}
+          onQueryChange={setQuery}
+          category={category}
+          onCategoryChange={setCategory}
+          t={t}
+        />
+
+        {/* ピン留め・最近使ったツール（検索・絞り込み中は隠す） */}
+        {!isFiltering && pinsInitialized && (
           <PinnedSection
             toolIds={pinnedToolIds}
             t={t}
@@ -425,7 +528,7 @@ export default function Home() {
             onReorder={reorderPins}
           />
         )}
-        {recentInitialized && (
+        {!isFiltering && recentInitialized && (
           <RecentSection
             toolIds={recentToolIds}
             t={t}
@@ -434,17 +537,22 @@ export default function Home() {
         )}
 
         {/* カテゴリセクション */}
-        {CATEGORY_ORDER.map((category) => (
+        {visibleCategories.map(({ category, tools }) => (
           <ToolSection
             key={category}
             category={category}
-            tools={toolsByCategory[category]}
+            tools={tools}
             t={t}
             isPinned={isPinned}
             onTogglePin={togglePin}
             onRecordUsage={recordUsage}
           />
         ))}
+        {!hasResults && (
+          <p className="py-12 text-center text-muted-foreground">
+            {t("noResults" as Parameters<typeof t>[0], { query: query.trim() })}
+          </p>
+        )}
       </div>
     </div>
   );
