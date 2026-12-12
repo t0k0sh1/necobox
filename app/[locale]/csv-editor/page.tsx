@@ -219,7 +219,7 @@ export default function CsvEditorPage() {
                   <Label>{t("upload.pasteData")}</Label>
                   <textarea
                     ref={textareaRef}
-                    className="w-full h-32 px-3 py-2 border rounded-md bg-transparent text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full h-32 px-3 py-2 border rounded-md bg-card text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-primary"
                     placeholder={t("upload.pastePlaceholder")}
                   />
                   <Button variant="outline" onClick={handlePaste}>

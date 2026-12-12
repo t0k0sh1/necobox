@@ -206,7 +206,7 @@ export default function TimeZoneConverterPage() {
                   id="from-timezone"
                   value={fromTimeZone}
                   onChange={(e) => setFromTimeZone(e.target.value)}
-                  className="w-full mt-2 px-3 py-2 border rounded-md bg-background text-foreground"
+                  className="w-full mt-2 px-3 py-2 border rounded-md bg-card text-foreground"
                 >
                   {timeZones.map((tz) => (
                     <option key={tz.ianaName} value={tz.ianaName}>
@@ -234,7 +234,7 @@ export default function TimeZoneConverterPage() {
                   id="to-timezone"
                   value={toTimeZone}
                   onChange={(e) => setToTimeZone(e.target.value)}
-                  className="w-full mt-2 px-3 py-2 border rounded-md bg-background text-foreground"
+                  className="w-full mt-2 px-3 py-2 border rounded-md bg-card text-foreground"
                 >
                   {timeZones.map((tz) => (
                     <option key={tz.ianaName} value={tz.ianaName}>

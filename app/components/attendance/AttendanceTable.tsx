@@ -89,7 +89,7 @@ export function AttendanceTable({
             <th className="px-0.5 py-0.5 text-center whitespace-nowrap">
               <input
                 type="text"
-                className="h-5 w-16 text-xs border rounded px-0.5 bg-background text-center"
+                className="h-5 w-16 text-xs border rounded px-0.5 bg-card text-center"
                 placeholder={t("checkboxLabel")}
                 value={checkboxLabel}
                 onChange={(e) => onUpdateCheckboxLabel(e.target.value)}

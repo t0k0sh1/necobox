@@ -241,7 +241,7 @@ export default function JsonEditorPage() {
                 id="json-input"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="w-full h-80 px-3 py-2 border rounded-md bg-transparent text-sm font-mono resize-y focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full h-80 px-3 py-2 border rounded-md bg-card text-sm font-mono resize-y focus:outline-none focus:ring-2 focus:ring-primary"
                 placeholder={t("input.placeholder")}
               />
               {isDragging && (

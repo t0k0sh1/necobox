@@ -60,7 +60,7 @@ export default function DiffViewerPage() {
                 value={before}
                 onChange={(e) => setBefore(e.target.value)}
                 placeholder={t("beforePlaceholder")}
-                className="w-full min-h-[200px] rounded-md border bg-transparent px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full min-h-[200px] rounded-md border bg-card px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t("before")}
               />
             </div>
@@ -70,7 +70,7 @@ export default function DiffViewerPage() {
                 value={after}
                 onChange={(e) => setAfter(e.target.value)}
                 placeholder={t("afterPlaceholder")}
-                className="w-full min-h-[200px] rounded-md border bg-transparent px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full min-h-[200px] rounded-md border bg-card px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t("after")}
               />
             </div>

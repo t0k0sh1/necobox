@@ -186,7 +186,7 @@ export default function RegexTesterPage() {
               value={testString}
               onChange={(e) => setTestString(e.target.value)}
               placeholder={t("testStringPlaceholder")}
-              className="w-full min-h-[120px] rounded-md border bg-transparent px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full min-h-[120px] rounded-md border bg-card px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={t("testString")}
             />
           </div>

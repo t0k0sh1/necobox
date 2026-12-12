@@ -278,7 +278,7 @@ export default function TextProcessorPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("inputPlaceholder")}
-                className="w-full min-h-[300px] rounded-md border bg-transparent px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full min-h-[300px] rounded-md border bg-card px-3 py-2 text-sm font-mono resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t("input")}
               />
             </div>
