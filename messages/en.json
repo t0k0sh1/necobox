@@ -25,7 +25,9 @@
     "commandPaletteTitle": "Tool search",
     "commandPaletteDescription": "Type a tool name and press Enter to open it.",
     "commandPalettePlaceholder": "Type a tool name…",
-    "commandPaletteNoResults": "No matching tools"
+    "commandPaletteNoResults": "No matching tools",
+    "dateTooEarly": "Enter a date on or after {min}.",
+    "dateTooLate": "Enter a date on or before {max}."
   },
   "home": {
     "passwordGenerator": "Password Generator",

@@ -25,7 +25,9 @@
     "commandPaletteTitle": "ツール検索",
     "commandPaletteDescription": "ツール名を入力して Enter で開きます。",
     "commandPalettePlaceholder": "ツール名を入力…",
-    "commandPaletteNoResults": "一致するツールはありません"
+    "commandPaletteNoResults": "一致するツールはありません",
+    "dateTooEarly": "{min} 以降の日付を入力してください。",
+    "dateTooLate": "{max} 以前の日付を入力してください。"
   },
   "home": {
     "passwordGenerator": "パスワード生成",

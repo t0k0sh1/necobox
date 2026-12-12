@@ -7,9 +7,6 @@ import { Label } from "@/components/ui/label";
 import { CalendarDate } from "@internationalized/date";
 import { getEras, type Era } from "@/lib/utils/wareki-converter";
 
-// 年の範囲（西暦）
-const MIN_GREGORIAN_YEAR = 1868;
-const MAX_GREGORIAN_YEAR = 2050;
 
 /**
  * 現在の元号に対して、何年先まで選択可能にするかのバッファ。
@@ -98,8 +95,12 @@ function toCalendarDate(year: string, month: string, day: string): CalendarDate 
   return new CalendarDate(y, m, d);
 }
 
-const MIN_GREGORIAN_DATE = new CalendarDate(MIN_GREGORIAN_YEAR, 1, 1);
-const MAX_GREGORIAN_DATE = new CalendarDate(MAX_GREGORIAN_YEAR, 12, 31);
+// 下限は最も古い元号（明治）の開始日。変換・年齢計算の処理が受け付ける範囲と揃える
+const MIN_GREGORIAN_DATE = (() => {
+  const first = getEras().reduce((a, b) => (a.startDate < b.startDate ? a : b));
+  const d = first.startDate;
+  return new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
+})();
 
 /**
  * 西暦日付入力コンポーネント。
@@ -126,7 +127,6 @@ export function GregorianDateInput({
         onDayChange(date ? String(date.day) : "");
       }}
       minValue={MIN_GREGORIAN_DATE}
-      maxValue={MAX_GREGORIAN_DATE}
     />
   );
 }
