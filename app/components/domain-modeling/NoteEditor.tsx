@@ -60,7 +60,7 @@ export function NoteEditor({
         onBlur={() => onCommit(text)}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
-        className="w-full min-h-[50px] p-2 text-xs border-2 border-blue-500 rounded shadow-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 resize-none outline-none"
+        className="w-full min-h-[50px] p-2 text-xs border-2 border-blue-500 rounded shadow-lg bg-card text-foreground resize-none outline-none"
         rows={3}
       />
     </div>

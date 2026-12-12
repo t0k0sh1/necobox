@@ -37,7 +37,7 @@ export function AccessibilityInfo({ colors }: AccessibilityInfoProps) {
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="inline-flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
               >
                 <Info className="w-3.5 h-3.5 shrink-0" />
                 <span>{t("description")}</span>
@@ -45,18 +45,18 @@ export function AccessibilityInfo({ colors }: AccessibilityInfoProps) {
             </PopoverTrigger>
             <PopoverContent className="w-[280px] p-3 space-y-2.5 text-xs" align="start">
               <div>
-                <div className="font-semibold text-gray-800 dark:text-gray-200">
+                <div className="font-semibold text-foreground">
                   {t("aaTitle")}
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
+                <p className="text-muted-foreground mt-0.5 leading-relaxed">
                   {t("aaDescription")}
                 </p>
               </div>
               <div>
-                <div className="font-semibold text-gray-800 dark:text-gray-200">
+                <div className="font-semibold text-foreground">
                   {t("aaaTitle")}
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
+                <p className="text-muted-foreground mt-0.5 leading-relaxed">
                   {t("aaaDescription")}
                 </p>
               </div>
@@ -65,7 +65,7 @@ export function AccessibilityInfo({ colors }: AccessibilityInfoProps) {
         </div>
 
         {pairs.length === 0 ? (
-          <p className="text-[11px] text-gray-400 dark:text-gray-500">
+          <p className="text-[11px] text-muted-foreground">
             {t("noPairs")}
           </p>
         ) : (
@@ -98,7 +98,7 @@ function ContrastPairRow({
       </div>
 
       {/* 組み合わせ名 */}
-      <div className="flex-1 min-w-0 truncate text-gray-600 dark:text-gray-400">
+      <div className="flex-1 min-w-0 truncate text-muted-foreground">
         {pair.fgName} / {pair.bgName}
       </div>
 

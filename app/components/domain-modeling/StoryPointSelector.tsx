@@ -82,7 +82,7 @@ export function StoryPointSelector({ value, onChange }: StoryPointSelectorProps)
           ))}
           <button
             type="button"
-            className="w-7 h-7 rounded text-xs font-bold border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center justify-center"
+            className="w-7 h-7 rounded text-xs font-bold border border-input text-muted-foreground hover:bg-accent transition-colors flex items-center justify-center"
             onClick={(e) => {
               e.stopPropagation();
               onChange(undefined);

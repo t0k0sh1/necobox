@@ -71,7 +71,7 @@ export function Toolbar({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex items-center gap-1 px-2 py-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm">
+      <div className="flex items-center gap-1 px-2 py-1.5 bg-card border border-border rounded-lg shadow-sm">
         {/* ツールモード */}
         {TOOL_ITEMS.map(({ mode, icon: Icon, i18nKey }) => (
           <Tooltip key={mode}>
@@ -91,7 +91,7 @@ export function Toolbar({
           </Tooltip>
         ))}
 
-        <div className="w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1" />
+        <div className="w-px h-6 bg-muted-foreground/20 mx-1" />
 
         {/* ズーム */}
         <Tooltip>
@@ -103,7 +103,7 @@ export function Toolbar({
           <TooltipContent side="bottom"><p>{t("zoomOut")}</p></TooltipContent>
         </Tooltip>
 
-        <span className="text-xs text-gray-500 dark:text-gray-400 min-w-[3rem] text-center tabular-nums">
+        <span className="text-xs text-muted-foreground min-w-[3rem] text-center tabular-nums">
           {Math.round(zoom * 100)}%
         </span>
 
@@ -125,7 +125,7 @@ export function Toolbar({
           <TooltipContent side="bottom"><p>{t("resetView")}</p></TooltipContent>
         </Tooltip>
 
-        <div className="w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1" />
+        <div className="w-px h-6 bg-muted-foreground/20 mx-1" />
 
         {/* Undo/Redo */}
         <Tooltip>
@@ -158,7 +158,7 @@ export function Toolbar({
           <TooltipContent side="bottom"><p>{t("redo")}</p></TooltipContent>
         </Tooltip>
 
-        <div className="w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1" />
+        <div className="w-px h-6 bg-muted-foreground/20 mx-1" />
 
         {/* エクスポート/インポート */}
         <Tooltip>

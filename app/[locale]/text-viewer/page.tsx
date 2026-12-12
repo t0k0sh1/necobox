@@ -229,7 +229,7 @@ const LineRow = React.memo(function LineRow({
         />
       </span>
       {/* ホバーインジケーター（>） */}
-      <span className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 w-4 text-gray-400 dark:text-gray-500 select-none text-center">
+      <span className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 w-4 text-muted-foreground select-none text-center">
         &gt;
       </span>
       {/* 行番号（クリック・ドラッグ・キーボードで行選択） */}
@@ -237,7 +237,7 @@ const LineRow = React.memo(function LineRow({
         role="gridcell"
         tabIndex={0}
         aria-label={`Line ${originalIndex + 1}`}
-        className={`select-none text-gray-400 dark:text-gray-600 pr-4 text-right min-w-[4rem] cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset ${
+        className={`select-none text-muted-foreground pr-4 text-right min-w-[4rem] cursor-pointer hover:bg-accent focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset ${
           isSelected ? "bg-blue-200 dark:bg-blue-800/50" : ""
         }`}
         onMouseDown={handleLineNumberMouseDown}
@@ -1148,12 +1148,12 @@ export default function TextViewerPage() {
             className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
               isDragging
                 ? "border-primary bg-primary/5"
-                : "border-gray-300 dark:border-gray-700"
+                : "border-input"
             }`}
           >
-            <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+            <Upload className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
             <h3 className="text-lg font-medium mb-2">{t("upload.title")}</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-sm text-muted-foreground mb-4">
               {t("upload.description")}
             </p>
             <div className="space-y-2">
@@ -1173,7 +1173,7 @@ export default function TextViewerPage() {
                 className="hidden"
                 aria-label={t("upload.selectFiles")}
               />
-              <p className="text-xs text-gray-500 dark:text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 {t("upload.dragDrop")}
               </p>
             </div>
@@ -1189,7 +1189,7 @@ export default function TextViewerPage() {
           {/* ローディング状態 */}
           {isLoading && (
             <div className="text-center py-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 {tCommon("loading")}
               </p>
             </div>
@@ -1210,12 +1210,12 @@ export default function TextViewerPage() {
                 onValueChange={handleTabChange}
               >
                 {/* タブリスト */}
-                <TabsList className="w-full justify-start flex-wrap h-auto gap-1 bg-gray-100 dark:bg-gray-900 p-1">
+                <TabsList className="w-full justify-start flex-wrap h-auto gap-1 bg-muted p-1">
                   {files.map((file) => (
                     <TabsTrigger
                       key={file.id}
                       value={file.id}
-                      className="flex items-center gap-2 data-[state=active]:bg-white dark:data-[state=active]:bg-gray-800 max-w-[200px]"
+                      className="flex items-center gap-2 data-[state=active]:bg-card max-w-[200px]"
                       onClick={(e) => {
                         // アクティブなタブをクリックしたら別名編集を開始
                         if (file.id === activeFileId) {
@@ -1240,7 +1240,7 @@ export default function TextViewerPage() {
                             removeFile(file.id);
                           }
                         }}
-                        className="ml-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded p-0.5 cursor-pointer"
+                        className="ml-1 hover:bg-accent rounded p-0.5 cursor-pointer"
                         aria-label={`Remove ${file.alias || file.name}`}
                       >
                         <X className="w-3 h-3" />
@@ -1254,7 +1254,7 @@ export default function TextViewerPage() {
                 {files.map((file) => (
                   <TabsContent key={file.id} value={file.id} className="mt-4">
                     {/* ファイル情報 */}
-                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                    <div className="text-xs text-muted-foreground mb-4">
                       {file.name} - {formatFileSize(file.size)} - {file.lines.length} lines
                     </div>
 
@@ -1323,7 +1323,7 @@ export default function TextViewerPage() {
                                       updateSearchText(file.id, "");
                                     }
                                   }}
-                                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
                                   aria-label={tCommon("clear")}
                                 >
                                   <X className="w-4 h-4" />
@@ -1345,10 +1345,10 @@ export default function TextViewerPage() {
                               <button
                                 type="button"
                                 onClick={() => setShowRegexHelp(!showRegexHelp)}
-                                className="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                                className="p-1 rounded hover:bg-accent transition-colors"
                                 aria-label={t("filter.regexHelp.title")}
                               >
-                                <HelpCircle className={`w-4 h-4 ${showRegexHelp ? "text-primary" : "text-gray-400"}`} />
+                                <HelpCircle className={`w-4 h-4 ${showRegexHelp ? "text-primary" : "text-muted-foreground"}`} />
                               </button>
                             </div>
                           </div>
@@ -1451,7 +1451,7 @@ export default function TextViewerPage() {
 
                       {/* フィルタ結果カウントとツールボタン */}
                       <div className="flex items-center justify-between">
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
+                        <div className="text-sm text-muted-foreground">
                           {t("filter.resultsCount", {
                             filtered: filteredLines.length,
                             total: lines.length,
@@ -1483,7 +1483,7 @@ export default function TextViewerPage() {
                     {/* テキスト表示エリア（仮想スクロール） */}
                     <div
                       ref={textViewerRef}
-                      className={`border rounded-lg bg-gray-50 dark:bg-gray-900 mt-4 relative ${
+                      className={`border rounded-lg bg-card mt-4 relative ${
                         wrapLines ? "" : "overflow-x-auto"
                       }`}
                     >
@@ -1666,7 +1666,7 @@ export default function TextViewerPage() {
 
           {/* 空の状態 */}
           {files.length === 0 && !isLoading && (
-            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+            <div className="text-center py-8 text-muted-foreground">
               <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
               <p>{t("emptyState")}</p>
             </div>
@@ -1682,18 +1682,18 @@ export default function TextViewerPage() {
             left: helpBoxPosition.x,
             top: helpBoxPosition.y,
           }}
-          className="fixed w-80 bg-gray-900 text-white text-xs rounded-lg shadow-2xl z-50 select-none"
+          className="fixed w-80 bg-popover text-popover-foreground border text-xs rounded-lg shadow-2xl z-50 select-none"
         >
           {/* ヘッダー（ドラッグハンドル） */}
           <div
             onMouseDown={handleHelpBoxMouseDown}
-            className="flex items-center justify-between p-2 bg-gray-800 rounded-t-lg cursor-move border-b border-gray-700"
+            className="flex items-center justify-between p-2 bg-muted rounded-t-lg cursor-move border-b border-border"
           >
             <span className="font-semibold">{t("filter.searchHelp.title")}</span>
             <button
               type="button"
               onClick={() => setShowRegexHelp(false)}
-              className="p-1 rounded hover:bg-gray-700 transition-colors"
+              className="p-1 rounded hover:bg-accent transition-colors"
               aria-label={t("filter.searchHelp.close")}
             >
               <X className="w-4 h-4" />
@@ -1871,10 +1871,10 @@ export default function TextViewerPage() {
               left: aliasInputPosition.x,
               top: aliasInputPosition.y,
             }}
-            className="z-50 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-2"
+            className="z-50 bg-popover text-popover-foreground border border-border rounded-lg shadow-lg p-2"
           >
             <div className="flex items-center gap-2">
-              <Label className="text-xs whitespace-nowrap text-gray-600 dark:text-gray-400">
+              <Label className="text-xs whitespace-nowrap text-muted-foreground">
                 {t("alias.label")}:
               </Label>
               <div className="relative">
@@ -1908,7 +1908,7 @@ export default function TextViewerPage() {
                         aliasInputRef.current?.focus();
                       }
                     }}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
                     aria-label={t("alias.clear")}
                   >
                     <X className="w-3.5 h-3.5" />

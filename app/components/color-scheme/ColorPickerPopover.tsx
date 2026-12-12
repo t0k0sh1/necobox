@@ -48,7 +48,7 @@ export function ColorPickerPopover({ color, onUpdate }: ColorPickerPopoverProps)
           style={{ width: "100%" }}
         />
         <div>
-          <Label className="text-[9px] text-gray-400">HEX</Label>
+          <Label className="text-[9px] text-muted-foreground">HEX</Label>
           <Input
             key={color.hex}
             defaultValue={color.hex}
@@ -61,7 +61,7 @@ export function ColorPickerPopover({ color, onUpdate }: ColorPickerPopoverProps)
           <div className="grid grid-cols-3 gap-1.5">
             {(["r", "g", "b"] as const).map((ch) => (
               <div key={ch}>
-                <Label className="text-[9px] text-gray-400 uppercase">
+                <Label className="text-[9px] text-muted-foreground uppercase">
                   {ch}
                 </Label>
                 <Input
