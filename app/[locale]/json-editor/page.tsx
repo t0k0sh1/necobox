@@ -445,7 +445,7 @@ export default function JsonEditorPage() {
 
           {/* 空の状態 */}
           {!input.trim() && (
-            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+            <div className="text-center py-8 text-muted-foreground">
               <Braces className="w-12 h-12 mx-auto mb-4 opacity-50" />
               <p>{t("error.emptyInput")}</p>
             </div>

@@ -142,7 +142,7 @@ export default function RegexTesterPage() {
           <div className="space-y-2">
             <Label>{t("pattern")}</Label>
             <div className="flex gap-2 items-center">
-              <span className="text-gray-400 font-mono text-lg">/</span>
+              <span className="text-muted-foreground font-mono text-lg">/</span>
               <Input
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
@@ -150,8 +150,8 @@ export default function RegexTesterPage() {
                 className="font-mono flex-1"
                 aria-label={t("pattern")}
               />
-              <span className="text-gray-400 font-mono text-lg">/</span>
-              <span className="text-gray-600 dark:text-gray-400 font-mono text-sm min-w-[3ch]">
+              <span className="text-muted-foreground font-mono text-lg">/</span>
+              <span className="text-muted-foreground font-mono text-sm min-w-[3ch]">
                 {flagsString}
               </span>
             </div>
@@ -195,14 +195,14 @@ export default function RegexTesterPage() {
           <div className="space-y-4">
             {/* マッチ数 */}
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <span className="text-sm font-semibold text-foreground">
                 {t("matches")}:
               </span>
               <span
                 className={`text-sm font-mono ${
                   result.matchCount > 0
                     ? "text-green-600 dark:text-green-400"
-                    : "text-gray-500"
+                    : "text-muted-foreground"
                 }`}
               >
                 {result.matchCount}
@@ -213,7 +213,7 @@ export default function RegexTesterPage() {
             {highlightedText && (
               <div className="space-y-2">
                 <Label>{t("highlightedResult")}</Label>
-                <div className="rounded-md border bg-gray-50 dark:bg-gray-900 p-4 font-mono text-sm whitespace-pre-wrap break-all">
+                <div className="rounded-md border bg-card p-4 font-mono text-sm whitespace-pre-wrap break-all">
                   {highlightedText.map((part, i) =>
                     part.isMatch ? (
                       <mark
@@ -237,17 +237,17 @@ export default function RegexTesterPage() {
                 <div className="border rounded-md overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50 dark:bg-gray-900">
-                        <th className="px-3 py-2 text-left font-medium text-gray-600 dark:text-gray-400">
+                      <tr className="bg-card">
+                        <th className="px-3 py-2 text-left font-medium text-muted-foreground">
                           {t("matchNumber")}
                         </th>
-                        <th className="px-3 py-2 text-left font-medium text-gray-600 dark:text-gray-400">
+                        <th className="px-3 py-2 text-left font-medium text-muted-foreground">
                           {t("groupNumber")}
                         </th>
-                        <th className="px-3 py-2 text-left font-medium text-gray-600 dark:text-gray-400">
+                        <th className="px-3 py-2 text-left font-medium text-muted-foreground">
                           {t("groupName")}
                         </th>
-                        <th className="px-3 py-2 text-left font-medium text-gray-600 dark:text-gray-400">
+                        <th className="px-3 py-2 text-left font-medium text-muted-foreground">
                           {t("groupValue")}
                         </th>
                       </tr>
@@ -265,7 +265,7 @@ export default function RegexTesterPage() {
                             <td className="px-3 py-2 font-mono">
                               {group.index}
                             </td>
-                            <td className="px-3 py-2 font-mono text-gray-500">
+                            <td className="px-3 py-2 font-mono text-muted-foreground">
                               {group.name ?? "-"}
                             </td>
                             <td className="px-3 py-2 font-mono">

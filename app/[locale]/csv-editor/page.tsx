@@ -182,14 +182,14 @@ export default function CsvEditorPage() {
                   className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
                     isDragging
                       ? "border-primary bg-primary/5"
-                      : "border-gray-300 dark:border-gray-700"
+                      : "border-input"
                   }`}
                 >
-                  <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                  <Upload className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
                   <h3 className="text-lg font-medium mb-2">
                     {t("upload.title")}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="text-sm text-muted-foreground mb-4">
                     {t("upload.description")}
                   </p>
                   <div className="space-y-2">
@@ -208,7 +208,7 @@ export default function CsvEditorPage() {
                       className="hidden"
                       aria-label={t("upload.selectFile")}
                     />
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                       {t("upload.dragDrop")}
                     </p>
                   </div>
@@ -375,7 +375,7 @@ export default function CsvEditorPage() {
 
                 {/* 検出されたエンコーディングの表示 */}
                 {inputEncoding === "auto" && (
-                  <div className="text-sm text-gray-600 dark:text-gray-400">
+                  <div className="text-sm text-muted-foreground">
                     {t("options.encoding")}:{" "}
                     {ENCODING_LABELS[detectedEncoding]} (
                     {t("options.encodingAutoDetect")})
@@ -476,7 +476,7 @@ export default function CsvEditorPage() {
 
             {/* フィルター状態表示 */}
             {csvData && filterState.size > 0 && (
-              <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span>
                   {t("filter.showingRows", {
                     filtered: displayRowIndices.length,
@@ -639,10 +639,10 @@ export default function CsvEditorPage() {
                               setFilenamePrefix("");
                             }
                           }}
-                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent"
                           aria-label={t("export.clearPrefix")}
                         >
-                          <X className="w-3.5 h-3.5 text-gray-500" />
+                          <X className="w-3.5 h-3.5 text-muted-foreground" />
                         </button>
                       )}
                     </div>
@@ -665,10 +665,10 @@ export default function CsvEditorPage() {
                               setExportFilename("");
                             }
                           }}
-                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent"
                           aria-label={t("export.clearFilename")}
                         >
-                          <X className="w-3.5 h-3.5 text-gray-500" />
+                          <X className="w-3.5 h-3.5 text-muted-foreground" />
                         </button>
                       )}
                     </div>
@@ -691,10 +691,10 @@ export default function CsvEditorPage() {
                               setFilenameSuffix("");
                             }
                           }}
-                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent"
                           aria-label={t("export.clearSuffix")}
                         >
-                          <X className="w-3.5 h-3.5 text-gray-500" />
+                          <X className="w-3.5 h-3.5 text-muted-foreground" />
                         </button>
                       )}
                     </div>
@@ -735,7 +735,7 @@ export default function CsvEditorPage() {
                 </div>
 
                 {/* ファイル名プレビュー */}
-                <div className="text-sm text-gray-600 dark:text-gray-400">
+                <div className="text-sm text-muted-foreground">
                   {t("export.preview")}: <span className="font-mono">{filenamePrefix}{exportFilename || t("export.defaultFilename")}{filenameSuffix}{fileExtension}</span>
                 </div>
               </div>
@@ -743,7 +743,7 @@ export default function CsvEditorPage() {
 
             {/* 空の状態 */}
             {!csvData && !error && (
-              <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+              <div className="text-center py-8 text-muted-foreground">
                 <FileSpreadsheet className="w-12 h-12 mx-auto mb-4 opacity-50" />
                 <p>{t("emptyState")}</p>
               </div>
