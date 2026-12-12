@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 // Input コンポーネントと見た目を揃えた入力枠
 const inputClass =
-  "flex h-9 w-full items-center rounded-md border border-input bg-card px-3 text-sm shadow-xs transition-[color,box-shadow] data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/50 data-[disabled]:opacity-50";
+  "flex h-9 w-full items-center rounded-md border border-input bg-card px-3 text-sm shadow-xs transition-[color,box-shadow] data-[focus-within]:border-ring data-[focus-within]:ring-[3px] data-[focus-within]:ring-ring/50 data-[invalid]:border-destructive data-[invalid]:ring-destructive/20 data-[disabled]:opacity-50";
 
 // 年・月・日などの各区画。フォーカス中はアクセント色で塗る
 const segmentClass =
@@ -27,17 +27,31 @@ interface DateFieldProps {
   label: string;
   value: CalendarDate | null;
   onChange: (value: CalendarDate | null) => void;
+  /** 入力できる最小・最大の日付。範囲外は不正な入力として表示する */
+  minValue?: CalendarDate;
+  maxValue?: CalendarDate;
   className?: string;
 }
 
 /** ロケールに合わせた並び・区切りで日付を入力する（↑↓ で増減できる） */
-export function DateField({ label, value, onChange, className }: DateFieldProps) {
+export function DateField({
+  label,
+  value,
+  onChange,
+  minValue,
+  maxValue,
+  className,
+}: DateFieldProps) {
   const locale = useLocale();
   return (
     <I18nProvider locale={locale}>
       <AriaDateField
         value={value}
         onChange={onChange}
+        minValue={minValue}
+        maxValue={maxValue}
+        // フォーム送信を待たず、入力した時点で範囲外を知らせる
+        validationBehavior="aria"
         className={cn("flex flex-col gap-2", className)}
       >
         <AriaLabel className={labelClass}>{label}</AriaLabel>

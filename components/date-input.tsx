@@ -2,7 +2,9 @@
 
 import * as React from "react";
 import { Combobox } from "@/components/ui/combobox";
+import { DateField } from "@/components/ui/date-time-field";
 import { Label } from "@/components/ui/label";
+import { CalendarDate } from "@internationalized/date";
 import { getEras, type Era } from "@/lib/utils/wareki-converter";
 
 // 年の範囲（西暦）
@@ -36,17 +38,6 @@ function getDaysInMonth(year: number, month: number): number {
     return 28;
   }
   return new Date(year, month, 0).getDate();
-}
-
-/**
- * 西暦年のオプションを生成
- */
-function generateGregorianYearOptions(): { value: string; label: string }[] {
-  const options: { value: string; label: string }[] = [];
-  for (let y = MAX_GREGORIAN_YEAR; y >= MIN_GREGORIAN_YEAR; y--) {
-    options.push({ value: String(y), label: String(y) });
-  }
-  return options;
 }
 
 /**
@@ -91,16 +82,28 @@ interface GregorianDateInputProps {
   onYearChange: (value: string) => void;
   onMonthChange: (value: string) => void;
   onDayChange: (value: string) => void;
-  yearLabel: string;
-  monthLabel: string;
-  dayLabel: string;
-  yearId?: string;
-  monthId?: string;
-  dayId?: string;
+  /** フィールド全体のラベル（例: 生年月日） */
+  label: string;
 }
 
+/** 文字列の年・月・日を CalendarDate にする。揃っていない・存在しない日付なら null */
+function toCalendarDate(year: string, month: string, day: string): CalendarDate | null {
+  const y = Number(year);
+  const m = Number(month);
+  const d = Number(day);
+  if (!year || !month || !day || [y, m, d].some((n) => !Number.isInteger(n))) {
+    return null;
+  }
+  if (m < 1 || m > 12 || d < 1 || d > getDaysInMonth(y, m)) return null;
+  return new CalendarDate(y, m, d);
+}
+
+const MIN_GREGORIAN_DATE = new CalendarDate(MIN_GREGORIAN_YEAR, 1, 1);
+const MAX_GREGORIAN_DATE = new CalendarDate(MAX_GREGORIAN_YEAR, 12, 31);
+
 /**
- * 西暦日付入力コンポーネント
+ * 西暦日付入力コンポーネント。
+ * ページ側は年・月・日を文字列で扱うため、React Aria の DateField との間で変換する。
  */
 export function GregorianDateInput({
   year,
@@ -109,72 +112,22 @@ export function GregorianDateInput({
   onYearChange,
   onMonthChange,
   onDayChange,
-  yearLabel,
-  monthLabel,
-  dayLabel,
-  yearId = "g-year",
-  monthId = "g-month",
-  dayId = "g-day",
+  label,
 }: GregorianDateInputProps) {
-  // 年と月から日数を計算
-  const yearNum = parseInt(year);
-  const monthNum = parseInt(month);
-  const daysInMonth = getDaysInMonth(yearNum, monthNum);
-
-  // 日のオプション
-  const dayOptions = React.useMemo(
-    () => generateDayOptions(daysInMonth),
-    [daysInMonth]
-  );
-
-  // 年のオプション（メモ化）
-  const yearOptions = React.useMemo(() => generateGregorianYearOptions(), []);
+  const value = toCalendarDate(year, month, day);
 
   return (
-    <div className="grid grid-cols-3 gap-2">
-      <div>
-        <Label htmlFor={yearId}>{yearLabel}</Label>
-        <Combobox
-          id={yearId}
-          value={year}
-          onChange={onYearChange}
-          options={yearOptions}
-          placeholder="2025"
-          type="number"
-          min={MIN_GREGORIAN_YEAR}
-          max={MAX_GREGORIAN_YEAR}
-          className="mt-1"
-        />
-      </div>
-      <div>
-        <Label htmlFor={monthId}>{monthLabel}</Label>
-        <Combobox
-          id={monthId}
-          value={month}
-          onChange={onMonthChange}
-          options={MONTHS}
-          placeholder="1"
-          type="number"
-          min={1}
-          max={12}
-          className="mt-1"
-        />
-      </div>
-      <div>
-        <Label htmlFor={dayId}>{dayLabel}</Label>
-        <Combobox
-          id={dayId}
-          value={day}
-          onChange={onDayChange}
-          options={dayOptions}
-          placeholder="1"
-          type="number"
-          min={1}
-          max={daysInMonth}
-          className="mt-1"
-        />
-      </div>
-    </div>
+    <DateField
+      label={label}
+      value={value}
+      onChange={(date) => {
+        onYearChange(date ? String(date.year) : "");
+        onMonthChange(date ? String(date.month) : "");
+        onDayChange(date ? String(date.day) : "");
+      }}
+      minValue={MIN_GREGORIAN_DATE}
+      maxValue={MAX_GREGORIAN_DATE}
+    />
   );
 }
 

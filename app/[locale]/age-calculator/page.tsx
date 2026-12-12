@@ -144,9 +144,7 @@ export default function AgeCalculatorPage() {
                 onYearChange={setGYear}
                 onMonthChange={setGMonth}
                 onDayChange={setGDay}
-                yearLabel={t("input.year")}
-                monthLabel={t("input.month")}
-                dayLabel={t("input.day")}
+                label={t("input.date")}
               />
             </TabsContent>
 
