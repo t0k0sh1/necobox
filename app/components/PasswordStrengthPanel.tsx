@@ -69,7 +69,7 @@ export function PasswordStrengthPanel({
       <div className="space-y-2">
         <div className="flex justify-between items-center">
           {isStrengthLoading ? (
-            <span className="text-sm text-gray-500 flex items-center gap-1">
+            <span className="text-sm text-muted-foreground flex items-center gap-1">
               <Loader2 className="w-3 h-3 animate-spin" />
             </span>
           ) : (
@@ -78,7 +78,7 @@ export function PasswordStrengthPanel({
             </span>
           )}
           {strengthResult?.crackTimeDisplay && (
-            <span className="text-xs text-gray-500 dark:text-gray-400">
+            <span className="text-xs text-muted-foreground">
               {t("strength.crackTime", { time: strengthResult.crackTimeDisplay })}
             </span>
           )}
@@ -90,13 +90,13 @@ export function PasswordStrengthPanel({
               className={`h-2 flex-1 rounded-full transition-colors duration-300 ${
                 !isStrengthLoading && strengthResult && i <= score
                   ? SCORE_COLORS[score]
-                  : "bg-gray-200 dark:bg-gray-700"
+                  : "bg-muted-foreground/20"
               }`}
             />
           ))}
         </div>
         {!isStrengthLoading && strengthResult && (
-          <p className="text-xs text-gray-600 dark:text-gray-400">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         )}
       </div>
 
@@ -121,7 +121,7 @@ export function PasswordStrengthPanel({
       {/* NIST準拠バッジ */}
       {nistResult && (
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+          <span className="text-xs font-medium text-muted-foreground">
             {t("nist.title")}:
           </span>
           {nistResult.level === "compliant" && (
@@ -147,16 +147,16 @@ export function PasswordStrengthPanel({
 
       {/* HIBP漏洩チェック結果 */}
       <div className="flex items-center gap-2">
-        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+        <span className="text-xs font-medium text-muted-foreground">
           {t("hibp.title")}:
         </span>
         {isBreachChecking ? (
-          <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
             <Loader2 className="w-3 h-3 animate-spin" />
             {t("hibp.checking")}
           </span>
         ) : hibpResult?.error ? (
-          <span className="text-xs text-gray-500">{t("hibp.error")}</span>
+          <span className="text-xs text-muted-foreground">{t("hibp.error")}</span>
         ) : hibpResult?.breached ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-400">
             <AlertTriangle className="w-3 h-3" />
@@ -179,7 +179,7 @@ export function PasswordStrengthPanel({
       )}
 
       {/* プライバシーノート */}
-      <p className="text-[10px] text-gray-400 dark:text-gray-500">
+      <p className="text-[10px] text-muted-foreground">
         {t("hibp.privacyNote")}
       </p>
     </div>
