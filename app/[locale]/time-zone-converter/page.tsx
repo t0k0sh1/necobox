@@ -2,7 +2,8 @@
 
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { DateField, TimeField } from "@/components/ui/date-time-field";
+import { CalendarDate, Time } from "@internationalized/date";
 import { Label } from "@/components/ui/label";
 import { Copy, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -32,11 +33,8 @@ export default function TimeZoneConverterPage() {
   const t = useTranslations('timeZoneConverter');
   const tCommon = useTranslations('common');
 
-  const [year, setYear] = useState<string>("");
-  const [month, setMonth] = useState<string>("");
-  const [day, setDay] = useState<string>("");
-  const [hour, setHour] = useState<string>("");
-  const [minute, setMinute] = useState<string>("");
+  const [date, setDate] = useState<CalendarDate | null>(null);
+  const [time, setTime] = useState<Time | null>(null);
   const [fromTimeZone, setFromTimeZone] = useState<string>("Asia/Tokyo");
   const [toTimeZone, setToTimeZone] = useState<string>("America/New_York");
   const [timeZones, setTimeZones] = useState<TimeZoneInfo[]>([]);
@@ -45,15 +43,15 @@ export default function TimeZoneConverterPage() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // マウント時に一度だけ、クライアントの現在時刻で初期化する（SSR との不一致を避けるため effect で実施）
   useEffect(() => {
     const now = new Date();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- マウント時にクライアントの現在時刻で初期化する（SSR との不一致を避けるため effect で実施）
-    setYear(String(now.getFullYear()));
-    setMonth(String(now.getMonth() + 1));
-    setDay(String(now.getDate()));
-    setHour(String(now.getHours()));
-    setMinute(String(now.getMinutes()));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 初回マウント時の初期化
+    setDate(new CalendarDate(now.getFullYear(), now.getMonth() + 1, now.getDate()));
+    setTime(new Time(now.getHours(), now.getMinutes()));
+  }, []);
 
+  useEffect(() => {
     fetch("/api/v1/time-zone-converter")
       .then((res) => res.json())
       .then((data) => {
@@ -68,6 +66,10 @@ export default function TimeZoneConverterPage() {
   }, [t]);
 
   const handleConvert = async () => {
+    if (!date || !time) {
+      setError(t('error.convertFailed'));
+      return;
+    }
     setLoading(true);
     setError(null);
     setResult(null);
@@ -79,11 +81,11 @@ export default function TimeZoneConverterPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          year: parseInt(year),
-          month: parseInt(month),
-          day: parseInt(day),
-          hour: parseInt(hour),
-          minute: parseInt(minute),
+          year: date.year,
+          month: date.month,
+          day: date.day,
+          hour: time.hour,
+          minute: time.minute,
           fromTimeZone,
           toTimeZone,
         }),
@@ -134,68 +136,15 @@ export default function TimeZoneConverterPage() {
 
           {/* Input Form */}
           <div className="space-y-4">
-            {/* Date Input */}
-            <div>
-              <Label>{t('date')}</Label>
-              <div className="grid grid-cols-3 gap-2 mt-2">
-                <div>
-                  <Input
-                    type="number"
-                    placeholder={t('year')}
-                    value={year}
-                    onChange={(e) => setYear(e.target.value)}
-                    min="1900"
-                    max="2100"
-                  />
-                </div>
-                <div>
-                  <Input
-                    type="number"
-                    placeholder={t('month')}
-                    value={month}
-                    onChange={(e) => setMonth(e.target.value)}
-                    min="1"
-                    max="12"
-                  />
-                </div>
-                <div>
-                  <Input
-                    type="number"
-                    placeholder={t('day')}
-                    value={day}
-                    onChange={(e) => setDay(e.target.value)}
-                    min="1"
-                    max="31"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Time Input */}
-            <div>
-              <Label>{t('time')}</Label>
-              <div className="grid grid-cols-2 gap-2 mt-2">
-                <div>
-                  <Input
-                    type="number"
-                    placeholder={t('hour')}
-                    value={hour}
-                    onChange={(e) => setHour(e.target.value)}
-                    min="0"
-                    max="23"
-                  />
-                </div>
-                <div>
-                  <Input
-                    type="number"
-                    placeholder={t('minute')}
-                    value={minute}
-                    onChange={(e) => setMinute(e.target.value)}
-                    min="0"
-                    max="59"
-                  />
-                </div>
-              </div>
+            {/* Date and Time Input */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <DateField label={t('date')} value={date} onChange={setDate} />
+              <TimeField
+                label={t('time')}
+                value={time}
+                onChange={setTime}
+                hourCycle={24}
+              />
             </div>
 
             {/* Timezone Selection */}
