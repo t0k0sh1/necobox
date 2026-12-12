@@ -5,16 +5,16 @@ import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { Noto_Sans_JP, Roboto } from "next/font/google";
+import { Noto_Sans_JP, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import "../globals.css";
 
 const GTM_ID = "GTM-NQ5DJS36";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["300", "400", "500", "700"],
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -66,7 +66,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${roboto.variable} ${notoSansJP.variable} antialiased flex flex-col min-h-screen`}
+        className={`${jakarta.variable} ${notoSansJP.variable} antialiased flex flex-col min-h-screen`}
       >
         <noscript>
           <iframe
@@ -84,7 +84,7 @@ export default async function RootLayout({
             disableTransitionOnChange
           >
             <Header />
-            <main className="flex-1 flex flex-col bg-zinc-50 dark:bg-black">{children}</main>
+            <main className="flex-1 flex flex-col">{children}</main>
             <Footer />
           </ThemeProvider>
         </NextIntlClientProvider>

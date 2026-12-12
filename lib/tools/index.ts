@@ -344,75 +344,42 @@ export const CATEGORY_ORDER: ToolCategory[] = [
 export const CATEGORY_COLOR_CLASSES: Record<
   ToolCategory,
   {
-    sectionTitle: string;
-    cardBg: string;
-    cardBorder: string;
-    cardBorderHover: string;
-    cardIcon: string;
+    /** アイコン単体の色 */
+    icon: string;
+    /** アイコンを載せる淡い色のタイル（背景色 + アイコン色） */
+    iconTile: string;
   }
 > = {
   generators: {
-    sectionTitle: "text-purple-600 dark:text-purple-400",
-    cardBg: "bg-purple-50/50 dark:bg-gray-950",
-    cardBorder: "border-purple-300 dark:border-purple-800/60",
-    cardBorderHover:
-      "hover:border-purple-400 dark:hover:border-purple-700 hover:bg-purple-50 dark:hover:bg-gray-950",
-    cardIcon: "text-purple-600 dark:text-purple-400",
+    icon: "text-purple-600 dark:text-purple-400",
+    iconTile: "bg-purple-500/10 text-purple-600 dark:bg-purple-400/15 dark:text-purple-400",
   },
   encoding: {
-    sectionTitle: "text-amber-600 dark:text-amber-400",
-    cardBg: "bg-amber-50/50 dark:bg-gray-950",
-    cardBorder: "border-amber-300 dark:border-amber-800/60",
-    cardBorderHover:
-      "hover:border-amber-400 dark:hover:border-amber-700 hover:bg-amber-50 dark:hover:bg-gray-950",
-    cardIcon: "text-amber-600 dark:text-amber-400",
+    icon: "text-amber-600 dark:text-amber-400",
+    iconTile: "bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-400",
   },
   converters: {
-    sectionTitle: "text-blue-600 dark:text-blue-400",
-    cardBg: "bg-blue-50/50 dark:bg-gray-950",
-    cardBorder: "border-blue-300 dark:border-blue-800/60",
-    cardBorderHover:
-      "hover:border-blue-400 dark:hover:border-blue-700 hover:bg-blue-50 dark:hover:bg-gray-950",
-    cardIcon: "text-blue-600 dark:text-blue-400",
+    icon: "text-blue-600 dark:text-blue-400",
+    iconTile: "bg-blue-500/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400",
   },
   editors: {
-    sectionTitle: "text-emerald-600 dark:text-emerald-400",
-    cardBg: "bg-emerald-50/50 dark:bg-gray-950",
-    cardBorder: "border-emerald-300 dark:border-emerald-800/60",
-    cardBorderHover:
-      "hover:border-emerald-400 dark:hover:border-emerald-700 hover:bg-emerald-50 dark:hover:bg-gray-950",
-    cardIcon: "text-emerald-600 dark:text-emerald-400",
+    icon: "text-emerald-600 dark:text-emerald-400",
+    iconTile: "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-400",
   },
   devtools: {
-    sectionTitle: "text-rose-600 dark:text-rose-400",
-    cardBg: "bg-rose-50/50 dark:bg-gray-950",
-    cardBorder: "border-rose-300 dark:border-rose-800/60",
-    cardBorderHover:
-      "hover:border-rose-400 dark:hover:border-rose-700 hover:bg-rose-50 dark:hover:bg-gray-950",
-    cardIcon: "text-rose-600 dark:text-rose-400",
+    icon: "text-rose-600 dark:text-rose-400",
+    iconTile: "bg-rose-500/10 text-rose-600 dark:bg-rose-400/15 dark:text-rose-400",
   },
   tasks: {
-    sectionTitle: "text-orange-600 dark:text-orange-400",
-    cardBg: "bg-orange-50/50 dark:bg-gray-950",
-    cardBorder: "border-orange-300 dark:border-orange-800/60",
-    cardBorderHover:
-      "hover:border-orange-400 dark:hover:border-orange-700 hover:bg-orange-50 dark:hover:bg-gray-950",
-    cardIcon: "text-orange-600 dark:text-orange-400",
+    icon: "text-orange-600 dark:text-orange-400",
+    iconTile: "bg-orange-500/10 text-orange-600 dark:bg-orange-400/15 dark:text-orange-400",
   },
   network: {
-    sectionTitle: "text-cyan-600 dark:text-cyan-400",
-    cardBg: "bg-cyan-50/50 dark:bg-gray-950",
-    cardBorder: "border-cyan-300 dark:border-cyan-800/60",
-    cardBorderHover:
-      "hover:border-cyan-400 dark:hover:border-cyan-700 hover:bg-cyan-50 dark:hover:bg-gray-950",
-    cardIcon: "text-cyan-600 dark:text-cyan-400",
+    icon: "text-cyan-600 dark:text-cyan-400",
+    iconTile: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-400/15 dark:text-cyan-400",
   },
   references: {
-    sectionTitle: "text-slate-600 dark:text-slate-400",
-    cardBg: "bg-slate-50/50 dark:bg-gray-950",
-    cardBorder: "border-slate-300 dark:border-slate-800/60",
-    cardBorderHover:
-      "hover:border-slate-400 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-gray-950",
-    cardIcon: "text-slate-600 dark:text-slate-400",
+    icon: "text-slate-600 dark:text-slate-400",
+    iconTile: "bg-slate-500/10 text-slate-600 dark:bg-slate-400/15 dark:text-slate-400",
   },
 };

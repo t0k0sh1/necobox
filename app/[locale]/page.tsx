@@ -97,17 +97,6 @@ const ICONS: Record<IconName, React.ComponentType<{ className?: string }>> = {
 // ツールID → ToolDefinition のルックアップ（TOOLS は静的なのでモジュールレベルで生成）
 const TOOL_MAP = new Map(TOOLS.map((tool) => [tool.id, tool]));
 
-// カテゴリアイコンのマッピング
-const CATEGORY_ICONS: Record<
-  ToolCategory,
-  React.ComponentType<{ className?: string }>
-> = Object.fromEntries(
-  Object.entries(TOOL_CATEGORIES).map(([category, { icon }]) => [
-    category,
-    ICONS[icon],
-  ])
-) as Record<ToolCategory, React.ComponentType<{ className?: string }>>;
-
 interface ToolCardProps {
   tool: ToolDefinition;
   category: ToolCategory;
@@ -129,17 +118,19 @@ function ToolCard({
   const colorClasses = CATEGORY_COLOR_CLASSES[category];
 
   return (
-    <div className="relative group">
+    <div className="relative group transition-transform duration-150 hover:-translate-y-0.5">
       <Link
         href={tool.path}
-        className="block"
+        className="block rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         onClick={() => onRecordUsage(tool.id)}
       >
-        <div className={`flex items-center gap-3 rounded-xl border ${colorClasses.cardBorder} ${colorClasses.cardBg} shadow-sm pl-4 pr-9 py-3.5 hover:shadow-md ${colorClasses.cardBorderHover} transition-all`}>
+        <div className="flex items-center gap-3.5 rounded-2xl bg-card shadow-card pl-4 pr-10 py-3.5 transition-shadow duration-150 group-hover:shadow-card-hover dark:border dark:border-border">
           {Icon && (
-            <Icon className={`size-5 shrink-0 ${colorClasses.cardIcon}`} />
+            <span className={`grid size-9 shrink-0 place-items-center rounded-[11px] ${colorClasses.iconTile}`}>
+              <Icon className="size-[18px]" />
+            </span>
           )}
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <span className="text-sm font-medium text-card-foreground">
             {t(tool.i18nKey as Parameters<typeof t>[0])}
           </span>
         </div>
@@ -153,8 +144,8 @@ function ToolCard({
         }}
         className={`absolute top-1/2 -translate-y-1/2 right-2 p-1 rounded-md transition-opacity ${
           isPinned
-            ? "opacity-100 text-amber-500 hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300"
-            : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+            ? "opacity-100 text-primary hover:text-primary/80"
+            : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-foreground"
         }`}
         aria-label={
           isPinned
@@ -177,29 +168,25 @@ interface ToolChipProps {
   t: ReturnType<typeof useTranslations<"home">>;
   onRecordUsage: (toolId: string) => void;
   onUnpin?: (toolId: string) => void;
-  variant?: "default" | "pinned";
   draggable?: boolean;
 }
 
-function ToolChip({ tool, t, onRecordUsage, onUnpin, variant = "default", draggable: isDraggable }: ToolChipProps) {
+function ToolChip({ tool, t, onRecordUsage, onUnpin, draggable: isDraggable }: ToolChipProps) {
   const Icon = ICONS[tool.icon];
-  const isPinned = variant === "pinned";
 
   return (
-    <div className={`inline-flex items-center rounded-full border transition-all ${
-      isPinned
-        ? "border-amber-400/70 dark:border-amber-700/60 bg-white dark:bg-amber-950/30 shadow-sm shadow-amber-100 dark:shadow-none hover:shadow-md hover:shadow-amber-200/50 hover:border-amber-500 dark:hover:shadow-none dark:hover:border-amber-600"
-        : "border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-950 hover:shadow-sm hover:border-gray-300 dark:hover:border-gray-700"
-    } ${isDraggable ? "cursor-grab active:cursor-grabbing" : ""}`}>
+    <div className={`inline-flex items-center rounded-full bg-card shadow-card transition-shadow hover:shadow-card-hover dark:border dark:border-border ${
+      isDraggable ? "cursor-grab active:cursor-grabbing" : ""
+    }`}>
       <Link
         href={tool.path}
-        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm"
+        className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         onClick={() => onRecordUsage(tool.id)}
       >
         {Icon && (
-          <Icon className={`size-3.5 shrink-0 ${isPinned ? "text-amber-600 dark:text-amber-400" : "text-gray-500 dark:text-gray-400"}`} />
+          <Icon className={`size-4 shrink-0 ${CATEGORY_COLOR_CLASSES[tool.category].icon}`} />
         )}
-        <span className="text-gray-700 dark:text-gray-300 whitespace-nowrap">
+        <span className="font-medium text-card-foreground whitespace-nowrap">
           {t(tool.i18nKey as Parameters<typeof t>[0])}
         </span>
       </Link>
@@ -207,7 +194,7 @@ function ToolChip({ tool, t, onRecordUsage, onUnpin, variant = "default", dragga
         <button
           type="button"
           onClick={() => onUnpin(tool.id)}
-          className="pr-2.5 pl-0.5 py-1.5 text-amber-400 hover:text-amber-600 dark:text-amber-500 dark:hover:text-amber-300 transition-colors"
+          className="pr-3 pl-0.5 py-2 text-muted-foreground hover:text-foreground transition-colors"
           aria-label={t("unpinTool" as Parameters<typeof t>[0])}
         >
           <PinOff className="size-3" />
@@ -234,9 +221,7 @@ function ToolSection({
   onTogglePin,
   onRecordUsage,
 }: ToolSectionProps) {
-  const CategoryIcon = CATEGORY_ICONS[category];
   const categoryConfig = TOOL_CATEGORIES[category];
-  const colorClasses = CATEGORY_COLOR_CLASSES[category];
 
   if (tools.length === 0) {
     return null;
@@ -244,11 +229,10 @@ function ToolSection({
 
   return (
     <section>
-      <h2 className={`text-xs font-semibold uppercase tracking-wider ${colorClasses.sectionTitle} mb-2.5 flex items-center gap-1.5`}>
-        <CategoryIcon className="size-3.5" />
+      <h2 className="text-[15px] font-bold text-foreground mb-3">
         {t(categoryConfig.i18nKey as Parameters<typeof t>[0])}
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
         {tools.map((tool) => (
           <ToolCard
             key={tool.id}
@@ -342,12 +326,12 @@ function PinnedSection({
   if (tools.length === 0) return null;
 
   return (
-    <section className="rounded-xl border border-amber-300 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/20 px-4 py-3 shadow-sm shadow-amber-100 dark:shadow-none">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2 flex items-center gap-1.5">
-        <Pin className="size-3.5" />
+    <section>
+      <h2 className="text-[15px] font-bold text-foreground mb-3 flex items-center gap-2">
+        <Pin className="size-4 text-muted-foreground" />
         {t("sectionPinned" as Parameters<typeof t>[0])}
       </h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {tools.map((tool, index) => (
           <div
             key={tool.id}
@@ -359,7 +343,7 @@ function PinnedSection({
             onDragEnd={handleDragEnd}
             className={`transition-transform ${
               dropIndex === index && dragIndex !== index
-                ? "scale-105 ring-2 ring-amber-400 dark:ring-amber-500 rounded-full"
+                ? "scale-105 ring-2 ring-primary rounded-full"
                 : ""
             }`}
           >
@@ -368,7 +352,6 @@ function PinnedSection({
               t={t}
               onRecordUsage={onRecordUsage}
               onUnpin={onUnpin}
-              variant="pinned"
               draggable
             />
           </div>
@@ -395,11 +378,11 @@ function RecentSection({ toolIds, t, onRecordUsage }: RecentSectionProps) {
 
   return (
     <section>
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-1.5">
-        <Clock className="size-3.5" />
+      <h2 className="text-[15px] font-bold text-foreground mb-3 flex items-center gap-2">
+        <Clock className="size-4 text-muted-foreground" />
         {t("sectionRecent" as Parameters<typeof t>[0])}
       </h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {tools.map((tool) => (
           <ToolChip
             key={tool.id}
@@ -430,8 +413,8 @@ export default function Home() {
   } = useRecentTools();
 
   return (
-    <div className="flex flex-1 items-start justify-center py-4 px-4">
-      <div className="w-full max-w-6xl space-y-5">
+    <div className="flex flex-1 items-start justify-center py-8 px-4">
+      <div className="w-full max-w-6xl space-y-10">
         {/* ピン留め・最近使ったツール（コンパクトチップ） */}
         {pinsInitialized && (
           <PinnedSection

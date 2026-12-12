@@ -111,13 +111,13 @@ function ToolNavItem({ tool, label, isActive, onNavigate }: ToolNavItemProps) {
   return (
     <Link href={tool.path} onClick={onNavigate}>
       <div
-        className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 ${
+        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ${
           isActive
-            ? "bg-gray-100 font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-            : "text-gray-600 dark:text-gray-400"
+            ? "bg-accent font-medium text-accent-foreground"
+            : "text-muted-foreground"
         }`}
       >
-        {Icon && <Icon className="size-4 shrink-0" />}
+        {Icon && <Icon className={`size-4 shrink-0 ${CATEGORY_COLOR_CLASSES[tool.category].icon}`} />}
         <span>{label}</span>
       </div>
     </Link>
@@ -141,14 +141,12 @@ function ToolNavSection({
 }: ToolNavSectionProps) {
   const categoryConfig = TOOL_CATEGORIES[category];
   const CategoryIcon = ICONS[categoryConfig.icon];
-  const colorClasses = CATEGORY_COLOR_CLASSES[category];
-
   if (tools.length === 0) return null;
 
   return (
     <div className="space-y-1">
-      <h3 className={`flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider ${colorClasses.sectionTitle}`}>
-        <CategoryIcon className="size-3.5" />
+      <h3 className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-foreground">
+        <CategoryIcon className="size-3.5 text-muted-foreground" />
         {t(categoryConfig.i18nKey as Parameters<typeof t>[0])}
       </h3>
       {tools.map((tool) => (

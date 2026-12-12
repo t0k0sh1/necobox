@@ -10,11 +10,16 @@ export function Header() {
   const t = useTranslations('common');
 
   return (
-    <header className="w-full border-b bg-white dark:bg-black sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+    <header className="w-full sticky top-0 z-50 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto max-w-[74rem] px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ToolNavigationMenu />
-          <Link href="/" className="text-2xl font-semibold hover:opacity-70 transition-opacity">
+          <Link href="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight hover:opacity-80 transition-opacity">
+            <span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] bg-primary text-primary-foreground">
+              <svg viewBox="0 0 32 32" className="size-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 21v-9l4 4 4-4 4 4v5" />
+              </svg>
+            </span>
             {t('siteName')}
           </Link>
         </div>
