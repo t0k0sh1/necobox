@@ -183,8 +183,8 @@ export default function AgeCalculatorPage() {
           {result?.success && (
             <div className="space-y-4">
               {/* 生年月日 */}
-              <div className="bg-gray-50 dark:bg-gray-900 border rounded-md p-4">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+              <div className="bg-card border rounded-md p-4">
+                <p className="text-sm text-muted-foreground mb-2">
                   {t("result.birthDate")}
                 </p>
                 <div className="space-y-1">
@@ -193,7 +193,7 @@ export default function AgeCalculatorPage() {
                     {result.birthDate?.day}
                   </p>
                   {result.birthDate?.wareki && (
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       {locale === "ja"
                         ? result.birthDate.wareki.formatted
                         : result.birthDate.wareki.formattedEn}

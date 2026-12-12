@@ -297,14 +297,14 @@ export default function ImageConverterPage() {
                 className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
                   isDragging
                     ? "border-primary bg-primary/5"
-                    : "border-gray-300 dark:border-gray-700"
+                    : "border-input"
                 }`}
               >
-                <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <Upload className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
                 <h3 className="text-lg font-medium mb-2">
                   {t("upload.title")}
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-sm text-muted-foreground mb-4">
                   {t("upload.description")}
                 </p>
                 <div className="space-y-2">
@@ -323,7 +323,7 @@ export default function ImageConverterPage() {
                     onChange={handleFileInputChange}
                     className="hidden"
                   />
-                  <p className="text-xs text-gray-500 dark:text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     {t("upload.dragDrop")}
                   </p>
                 </div>
@@ -346,9 +346,9 @@ export default function ImageConverterPage() {
                       return (
                         <div
                           key={index}
-                          className="relative border rounded-lg p-2 bg-gray-50 dark:bg-gray-900"
+                          className="relative border rounded-lg p-2 bg-card"
                         >
-                          <div className="aspect-square flex items-center justify-center mb-2 overflow-hidden rounded bg-gray-100 dark:bg-gray-800">
+                          <div className="aspect-square flex items-center justify-center mb-2 overflow-hidden rounded bg-muted">
                             {convertedFile?.url ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
@@ -364,13 +364,13 @@ export default function ImageConverterPage() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <ImageIcon className="w-8 h-8 text-gray-400" />
+                              <ImageIcon className="w-8 h-8 text-muted-foreground" />
                             )}
                           </div>
                           <p className="text-xs truncate" title={file.name}>
                             {file.name}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-muted-foreground">
                             {(file.size / 1024).toFixed(1)} KB
                           </p>
                           {convertedFile && (

@@ -298,7 +298,7 @@ export default function ColorConverterPage() {
           {/* 補色・類似色 */}
           {hsl && complementary && analogous && (
             <div className="space-y-3">
-              <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <h2 className="text-sm font-semibold text-foreground">
                 {t("relatedColors")}
               </h2>
               <div className="grid grid-cols-3 gap-3">
@@ -320,7 +320,7 @@ export default function ColorConverterPage() {
 
           {/* コントラストチェッカー */}
           <div className="space-y-3 border-t pt-4">
-            <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <h2 className="text-sm font-semibold text-foreground">
               {t("contrastChecker")}
             </h2>
             <div className="grid grid-cols-2 gap-4">
@@ -373,8 +373,8 @@ export default function ColorConverterPage() {
             {/* コントラスト比結果 */}
             {contrastResult && (
               <div className="grid grid-cols-2 gap-2 text-sm">
-                <div className="bg-gray-50 dark:bg-gray-900 rounded-md p-3 text-center">
-                  <p className="text-gray-500 dark:text-gray-400 text-xs">
+                <div className="bg-card rounded-md p-3 text-center">
+                  <p className="text-muted-foreground text-xs">
                     {t("contrastRatio")}
                   </p>
                   <p className="text-xl font-bold mt-1">
@@ -455,8 +455,8 @@ function ColorSwatch({
         className="h-12 rounded-lg border mb-1"
         style={{ backgroundColor: hex }}
       />
-      <p className="text-xs text-gray-600 dark:text-gray-400">{label}</p>
-      <p className="text-xs font-mono text-gray-500">{hex}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-xs font-mono text-muted-foreground">{hex}</p>
     </div>
   );
 }

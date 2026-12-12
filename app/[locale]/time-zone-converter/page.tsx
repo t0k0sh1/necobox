@@ -206,7 +206,7 @@ export default function TimeZoneConverterPage() {
                   id="from-timezone"
                   value={fromTimeZone}
                   onChange={(e) => setFromTimeZone(e.target.value)}
-                  className="w-full mt-2 px-3 py-2 border rounded-md bg-white dark:bg-black text-gray-900 dark:text-gray-100"
+                  className="w-full mt-2 px-3 py-2 border rounded-md bg-background text-foreground"
                 >
                   {timeZones.map((tz) => (
                     <option key={tz.ianaName} value={tz.ianaName}>
@@ -234,7 +234,7 @@ export default function TimeZoneConverterPage() {
                   id="to-timezone"
                   value={toTimeZone}
                   onChange={(e) => setToTimeZone(e.target.value)}
-                  className="w-full mt-2 px-3 py-2 border rounded-md bg-white dark:bg-black text-gray-900 dark:text-gray-100"
+                  className="w-full mt-2 px-3 py-2 border rounded-md bg-background text-foreground"
                 >
                   {timeZones.map((tz) => (
                     <option key={tz.ianaName} value={tz.ianaName}>
@@ -264,15 +264,15 @@ export default function TimeZoneConverterPage() {
           {/* Result Display */}
           {result && (
             <div className="space-y-4">
-              <div className="bg-gray-50 dark:bg-gray-900 border rounded-md p-6">
+              <div className="bg-card border rounded-md p-6">
                 <div className="text-center space-y-2">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-muted-foreground">
                     {t('convertedTime')}
                   </p>
                   <p className="text-2xl font-semibold">
                     {result.formatted}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-muted-foreground">
                     {result.timeZoneAbbr} {result.utcOffset}
                   </p>
                 </div>
