@@ -113,10 +113,10 @@ export default function RegexTesterPage() {
       <div className="w-full max-w-4xl">
         <Breadcrumbs items={[{ label: t("breadcrumb") }]} />
 
-        <div className="space-y-6 bg-white dark:bg-black rounded-lg p-6 border mt-6">
-          <div className="text-center">
-            <h1 className="text-3xl font-semibold">{t("title")}</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+        <div className="space-y-6 mt-6">
+          <div>
+            <h1 className="text-2xl font-bold">{t("title")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               {t("description")}
             </p>
           </div>
