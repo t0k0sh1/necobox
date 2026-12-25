@@ -7,3 +7,4 @@ minimumReleaseAge: 1440
 overrides:
   minimatch: '>=10.2.3'
   postcss: '>=8.5.10'
+  'parse5@>=7.0.0 <8.1.1': ^8.1.1
