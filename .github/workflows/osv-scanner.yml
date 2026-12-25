@@ -34,12 +34,11 @@ jobs:
       security-events: write
       # Read commit contents
       contents: read
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@f8af5221bae5d45891ae7a23c2f3d0c938334355" # v1.8.2
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@b063649de1d90608953d3544d68935524358a428" # v2.8.1
     with:
       # Example of specifying custom arguments
       scan-args: |-
         -r
-        --skip-git
         ./
   scan-pr:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
@@ -49,10 +48,9 @@ jobs:
       # Required to upload SARIF file to the security tab
       security-events: write
       contents: read
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@f8af5221bae5d45891ae7a23c2f3d0c938334355" # v1.8.2
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@b063649de1d90608953d3544d68935524358a428" # v2.8.1
     with:
       # Example of specifying custom arguments
       scan-args: |-
         -r
-        --skip-git
         ./
